@@ -4,7 +4,7 @@
 // ?kind=product&fx=background:rain,headline:rise&colors=mango&plain=1   used by the tests
 document.querySelector('script').src;const q=new URLSearchParams(location.search);
 addEventListener('DOMContentLoaded',async()=>{for(const k in PICTURES)PICS[k]||(load.base='../');
-  const t0=performance.now(),site=startSite(q.get('kind')||'product');if(q.get('plain'))for(const g in site.fx)site.fx[g]='';if(q.get('colors'))site.colors=q.get('colors');if(q.get('type'))site.type=q.get('type');if(q.get('corners'))site.corners=q.get('corners');if(q.get('design'))site.sections[0].design=+q.get('design');for(const p of(q.get('fx')||'').split(',').filter(Boolean)){const[g,i]=p.split(':');site.fx[g]=i}
+  const t0=performance.now(),[kind,feast]=(q.get('kind')||'product').split('@'),site=startSite(kind);if(feast)dress(site,feast);if(q.get('plain'))for(const g in site.fx)site.fx[g]='';if(q.get('colors'))site.colors=q.get('colors');if(q.get('type'))site.type=q.get('type');if(q.get('corners'))site.corners=q.get('corners');if(q.get('design'))site.sections[0].design=+q.get('design');for(const p of(q.get('fx')||'').split(',').filter(Boolean)){const[g,i]=p.split(':');site.fx[g]=i}
   if(q.get('open'))Object.assign(site.sections[0],{pic:'flower',pics:['cup','ball','key','lamp']});
   const urls={},set=setFor(site);await Promise.all(picsOf(site).map(async([v,size])=>{const[id,turn]=v.split('/');urls[v]=(await paint(id,set,+turn||0,size)).url}));window.painted=Math.round(performance.now()-t0);
   const f=document.createElement('iframe');f.srcdoc=previewHTML(site,v=>urls[v]);f.addEventListener('ready',()=>{window.PG=f.contentWindow;PG.GR.start(site.fx);window.site=site;document.title='done'});document.body.append(f)});
