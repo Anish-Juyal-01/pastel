@@ -27,7 +27,8 @@ function openSite(text){let j;try{j=JSON.parse(text)}catch{throw Error('That fil
   const str=(v,n=600)=>typeof v==='string'?v.slice(0,n):'',base=startSite(Object.hasOwn(STARTS,j.kind)?j.kind:'product'),own={};
   for(const[k,v]of Object.entries(j.own||{}).slice(0,60))if(/^[\w-]{1,24}$/.test(k)&&typeof v==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v))own[k]=v;
   const pic=v=>{if(typeof v!=='string')return'';if(isClip(v))return v;if(v.startsWith('own:'))return Object.hasOwn(own,v.slice(4))?v:'';const[a,b]=v.split('/');if(!Object.hasOwn(PICTURES,a))return'';const c=v.split('/')[2]||'',t=/^[1-3]$/.test(b)?b:'';return a+(Object.hasOwn(COLORS,c)?`/${t||0}/${c}`:t?'/'+t:'')};
-  const set=j.colors&&typeof j.colors==='object'&&ROLES.every(r=>HEX.test(j.colors[r]))?Object.fromEntries(ROLES.map(r=>[r,j.colors[r]])):Object.hasOwn(COLORS,j.colors)?j.colors:base.colors;
+  const setIn=v=>v&&typeof v==='object'&&ROLES.every(r=>HEX.test(v[r]))?Object.fromEntries(ROLES.map(r=>[r,v[r]])):Object.hasOwn(COLORS,v)?v:base.colors,set=setIn(j.colors);
+  const seasonIn=()=>{const n=j.season,w=n?.was;if(!n||!known(SEASONS,n.is)||!w||typeof w!=='object')return{};const fx=(g,v)=>known(FX,v)&&FX[v].g===g?v:'',pics=Array.isArray(w.pics)?w.pics.slice(0,6).map(pic):[];return{season:{is:n.is,play:n.play!==false,was:{colors:setIn(w.colors),type:known(TYPES,w.type)||base.type,corners:known(CORNERS,w.corners)||base.corners,background:fx('background',w.background),opening:fx('opening',w.opening),...(pic(w.pic)?{pic:pic(w.pic)}:{}),...(pics.length&&pics.every(Boolean)?{pics}:{})}}}};
   const seen=new Set(),num=(v,a,b)=>Number.isFinite(v)?Math.min(b,Math.max(a,v)):undefined,tidy=o=>Object.fromEntries(Object.entries(o).filter(e=>e[1]!==undefined&&e[1]!==''));
   const spot=(o,a,b)=>tidy({x:num(o.x,a,b),y:num(o.y,a,b),z:num(o.z,.3,4),r:num(o.r,-180,180),px:num(o.px,a,b),py:num(o.py,a,b),pz:num(o.pz,.3,4)}),known=(set,v)=>typeof v==='string'&&Object.hasOwn(set,v)?v:'',hue=v=>typeof v==='string'&&HEX.test(v)?v:known(SHAPE_COLORS,v),look=o=>tidy({color:hue(o.color),move:known(MOVES,o.move)});
   const tidyAll=L=>L.slice(0,40).filter(s=>s&&Object.hasOwn(SECTIONS,s.kind)).map(tidySection);
@@ -45,5 +46,5 @@ function openSite(text){let j;try{j=JSON.parse(text)}catch{throw Error('That fil
     return on?{pages:L,on,sections}:{sections}};
   return{v:1,kind:base.kind,name:str(j.name,60)||base.name,colors:set,type:Object.hasOwn(TYPES,j.type)?j.type:base.type,corners:Object.hasOwn(CORNERS,j.corners)?j.corners:base.corners,
     // edges, lines and counters used to be kept under scrolling, so an effect goes where it belongs now
-    fx:Object.fromEntries(GROUPS.map(g=>[g,[j.fx?.[g],...Object.values(j.fx||{})].find(v=>typeof v==='string'&&Object.hasOwn(FX,v)&&FX[v].g===g)||''])),own,...metaIn(),...(known(SOUNDS,j.sound)?{sound:j.sound}:{}),
+    fx:Object.fromEntries(GROUPS.map(g=>[g,[j.fx?.[g],...Object.values(j.fx||{})].find(v=>typeof v==='string'&&Object.hasOwn(FX,v)&&FX[v].g===g)||''])),own,...metaIn(),...seasonIn(),...(known(SOUNDS,j.sound)?{sound:j.sound}:{}),
     ...pagesIn()}}
