@@ -202,7 +202,59 @@ const STARTS={
     S('features',0,{nav:'Events',title:'Pick your ruckus',items:[I('On the stage','Bands, dance crews and brave first timers.','mic'),I('On the field','Football with robots. The robots are winning.','ball'),I('On the plate','One stove, one hour, one onion.','chilli'),I('On the wall','Paint something. It stays until next year.','gulal')]}),
     S('prices',0,{nav:'Passes',tone:'color',title:'Get in',items:[I('One day','Pick the best one. Good luck.','₹199'),I('All three','Sleep is not included.','₹449'),I('Whole hostel','Twenty people and one group chat.','₹6,999')],button:'Get a pass',link:'mailto:you@example.com'}),
     S('contact',0,{nav:'Help',tone:'main',title:'Want to run something?',text:'We need stage hands, poster people and one calm person.',button:'Join the team',link:'mailto:you@example.com',pic:'speaker'}),
-    S('footer',0,{tone:'color',text:'See you in the front row.'})]}};
+    S('footer',0,{tone:'color',text:'See you in the front row.'})]},
+  // Made for a festival. The feast is the look they open in, None in the builder gives the plain one
+  diwali:{label:'Diwali',name:'Diya Night',feast:'diwali',colors:'plum',type:'grand',corners:'round',fx:{headline:'focus',picture:'bob',scroll:'approach',gallery:'pile',button:'shine',edge:'sScallopEdge'},sections:[
+    S('opening',3,{title:'Come home for Diwali.',text:'The lamps go up at six. The sweets are gone by seven, so be early.',button:'We are coming',link:'#contact',pic:'diya',pics:['lantern','diya','gift','diya']}),
+    S('timeline',0,{nav:'Evening',tone:'color',title:'The evening',items:[I('Five','Rangoli at the front door. Bring old clothes and steady hands.'),I('Six','Puja, then we light the first lamp together.'),I('Seven','Dinner on the terrace. Nani has cooked for forty.'),I('Nine','Cards, stories, and sparklers for the children.')]}),
+    S('gallery',0,{nav:'At home',title:'What the house looks like',items:G(['Rangoli by the door','gulal'],['A lamp on every step','diya'],['Lanterns on the balcony','lantern'],['Too many sweets','sweets'],['Something for everyone','gift'],['The dhol comes out late','dhol'])}),
+    S('story',1,{tone:'soft',title:'One lamp for each of us.',text:'Everybody lights one and says who it is for. It takes a while, and nobody minds.',pic:'diya'}),
+    S('map',0,{nav:'Find us',title:'Look for the house with the lights',text:'It will be the bright one.',place:'12 Example Street, your town',items:[I('Date','Put your date here'),I('Parking','In the lane behind the house')]}),
+    S('contact',0,{nav:'Reply',tone:'main',title:'Shall we light one for you?',text:'Tell us how many are coming, and who cannot have nuts.',button:'We are coming',link:'mailto:you@example.com',pic:'lantern'}),
+    S('footer',0,{tone:'color',text:'Happy Diwali from all of us.'})]},
+  holi:{label:'Holi',name:'Rang',feast:'holi',colors:'orchid',type:'chunky',corners:'round',fx:{headline:'hTrampoline',picture:'swing',scroll:'shift',button:'pour'},sections:[
+    S('opening',5,{title:'Wear white. Go home in every color.',text:'A morning of color, water and very loud dhol. Everybody is fair game.',button:'Get a pass',link:'#prices',pic:'gulal',pics:['pichkari','balloon','flower','dhol']}),
+    S('ticker',1,{items:W('Bura na mano','Holi hai','Dry color','Wet color','More color','Thandai')}),
+    S('features',3,{nav:'What’s on',title:'Three corners, no safe one',items:[I('Dry corner','Soft powder made from flowers. Good for your first five minutes.','gulal'),I('Water corner','Tanks, buckets and water guns. You were warned.','pichkari'),I('Dhol corner','Four drummers and nowhere to stand still.','dhol')]}),
+    S('steps',1,{nav:'Get ready',tone:'soft',title:'Before you come',items:[I('Oil your hair','Coconut oil. Your grandmother was right.'),I('Wear old white clothes','They will not be white again.'),I('Leave your phone in a bag','We hand out dry ones at the gate.'),I('Eat something','There is thandai, chaat and a long queue.')]}),
+    S('prices',0,{nav:'Passes',title:'Passes',items:[I('One person','Color, water and lunch.','₹399'),I('Family of four','And a bucket of your own.','₹1,299'),I('Under ten','Free, and very dangerous.','₹0')],button:'Get a pass',link:'mailto:you@example.com'}),
+    S('questions',0,{nav:'Questions',title:'People ask',items:[I('Does the color wash off?','From skin, in two baths. From walls, ask our landlord.'),I('Is there a quiet place?','Yes, a shaded lawn where nobody throws anything.'),I('What if I don’t want color?','Take a yellow band at the gate. Everyone will leave you alone.')]}),
+    S('contact',0,{nav:'Contact',tone:'main',title:'Bringing a big group?',text:'Write to us and we will keep a corner for you.',button:'Write to us',link:'mailto:you@example.com',pic:'pichkari'}),
+    S('footer',0,{tone:'color',text:'Bura na mano, Holi hai.'})]},
+  newyear:{label:'New Year',name:'Last Night',feast:'newyear',colors:'night',type:'wide',corners:'soft',fx:{headline:'stretch',picture:'spin',scroll:'tip',button:'squash',menu:'pill'},sections:[
+    S('opening',2,{title:'See you at midnight.',text:'One rooftop, one band, and ten seconds you will remember.',button:'Get in',link:'#prices',pic:'rocket',pics:['balloon','clock','hat','gift']}),
+    S('countdown',0,{nav:'Countdown',tone:'color',title:'This year has',text:'It counts to midnight wherever you are.',button:'Get in',link:'#prices'}),
+    S('timeline',1,{nav:'The night',title:'How the night goes',items:[I('Eight','Doors, coats, first drink.'),I('Nine','Dinner, standing up.'),I('Eleven','The band plays everything you know.'),I('Midnight','Count backwards. Kiss someone, or your plate.'),I('One','Soup. Trust us.')]}),
+    S('features',0,{nav:'Bring',tone:'soft',title:'All you need',items:[I('Warm shoes','The roof is a roof.','boot'),I('A paper hat','We have spares.','hat'),I('One wish','Do not tell us.','candle')]}),
+    S('prices',0,{nav:'Tickets',title:'Tickets',items:[I('Early','Until they are gone.','₹1,499'),I('Together','For two, with a table.','₹2,799'),I('After midnight','For people with another party first.','₹799')],button:'Get in',link:'mailto:you@example.com'}),
+    S('map',1,{nav:'Where',title:'Up the stairs, then up again',text:'Last trains run until two.',place:'12 Example Street, your town'}),
+    S('footer',2,{tone:'color',text:'Happy New Year, nearly.',pic:'balloon'})]},
+  halloween:{label:'Halloween',name:'The Last House',feast:'halloween',colors:'pine',type:'loud',corners:'sharp',fx:{headline:'decode',picture:'tilt',scroll:'portal',button:'ring',edge:'sTornEdge',line:'sTopLine'},sections:[
+    S('opening',0,{title:'Ring the bell if you dare.',text:'The house at the end of the road opens for one night. It has been waiting.',button:'I dare',link:'#contact',pic:'pumpkin'}),
+    S('ticker',0,{tone:'main',items:W('Mind the third step','Do not feed the cat','It is only the wind','Keep to the left')}),
+    S('features',2,{nav:'Inside',title:'Three rooms. One way out.',items:[I('The kitchen','Something is still cooking.','candle'),I('The nursery','Nobody has lived here for sixty years. The toys are warm.','ghost'),I('The cellar','We lost the key. The door is open.','key')]}),
+    S('steps',0,{nav:'Rules',tone:'color',title:'House rules',items:[I('Come in costume','The house does not like strangers.'),I('Stay together','You came in as four. Count again.'),I('Do not run','It can hear you.')]}),
+    S('numbers',1,{title:'Last year',items:[{t:'214',p:'People went in.'},{t:'213',p:'People came out.'},{t:'1',p:'Is on the staff now.'}]}),
+    S('questions',0,{nav:'Questions',tone:'soft',title:'Before you ring',items:[I('Is it too scary for children?','Before seven the lights stay on and there is candy. After seven, no.'),I('Can I leave early?','Say “pumpkin” out loud and someone will walk you out.'),I('Is it real?','The candy is.')]}),
+    S('contact',0,{nav:'Book',tone:'main',title:'Pick a time. Bring someone slower.',text:'Groups of four, every ten minutes, from six o’clock.',button:'Book a time',link:'mailto:you@example.com',pic:'ghost'}),
+    S('footer',0,{tone:'dark',text:'Thank you for visiting. You left something here.'})]},
+  christmas:{label:'Christmas',name:'Number Nine',feast:'christmas',colors:'forest',type:'soft',corners:'round',fx:{headline:'hPopcorn',picture:'settle',scroll:'drift',gallery:'fan',button:'arrow',edge:'sScallopEdge'},sections:[
+    S('opening',8,{title:'The door is open, and so is the oven.',text:'Christmas lunch at our place. Come hungry and stay for the washing up.',button:'Save me a chair',link:'#contact',pic:'fir',pics:['gift','candle','santa','cup']}),
+    S('steps',0,{nav:'The day',tone:'color',title:'How it goes every year',items:[I('Noon','Everyone arrives at once and nobody can find the scissors.'),I('Two','Lunch. Then the second lunch.'),I('Five','Presents, youngest first.'),I('Seven','One old film. Half of us sleep through it.')]}),
+    S('prices',1,{nav:'Lunch',tone:'soft',title:'On the table',items:[I('Roast chicken','Two, because of last year.',''),I('Plum cake','Soaked since October.',''),I('Kulkuls','Made by everyone under twelve.',''),I('Something green','For balance.','')]}),
+    S('gallery',1,{nav:'Ours',title:'Things that come out once a year',items:G(['Uncle’s hat','santa'],['A present for everybody','gift'],['The tree, slightly crooked','fir'],['Weather permitting','snowman'],['The good candle','candle'],['The one record we own','record'])}),
+    S('story',0,{tone:'main',title:'There is always one more chair. We borrow it from next door, and then we invite next door.'}),
+    S('map',1,{nav:'Find us',title:'Number nine, with the wreath',text:'If the bell is broken, sing.',place:'9 Example Street, your town'}),
+    S('contact',0,{nav:'Reply',tone:'color',title:'How many chairs?',text:'Tell us who is coming, and what you cannot eat.',button:'Save me a chair',link:'mailto:you@example.com',pic:'gift'}),
+    S('footer',0,{text:'Merry Christmas from number nine.'})]},
+  eid:{label:'Eid',name:'Chand Raat',feast:'eid',colors:'sage',type:'quiet',corners:'soft',fx:{headline:'rise',picture:'bob',scroll:'unfold',button:'shine',menu:'drawer',edge:'sScallopEdge'},sections:[
+    S('opening',11,{title:'The moon is out. Eid Mubarak.',text:'Our door is open all day. Come for the sheer khurma and stay for the second bowl.',button:'Tell us you’re coming',link:'#contact',pic:'moon'}),
+    S('timeline',0,{nav:'The day',tone:'soft',title:'Our Eid',items:[I('Early','Prayers, new clothes, a photo nobody is ready for.'),I('Ten','Sheer khurma, and then the visits begin.'),I('Two','Biryani. The big pot, the one that needs two people.'),I('Evening','Tea on the roof, and eidi for everyone who still fits in a lap.')]}),
+    S('features',0,{nav:'Table',title:'On the table',items:[I('Sheer khurma','Ammi’s, with too many dates.','bowls'),I('Sweets','Take a box home. That is a rule.','sweets'),I('Tea','All day, in the good cups.','teapot')]}),
+    S('story',1,{tone:'color',title:'Nobody leaves with empty hands.',text:'There is an envelope for each child and a plate for every neighbour. If we have not met yet, there is a plate for you too.',pic:'gift'}),
+    S('map',0,{nav:'Find us',title:'Third floor, follow the smell',text:'The lift is slow. The stairs smell better.',place:'12 Example Street, your town',items:[I('Date','When the moon says so'),I('Doors','Open from ten until late')]}),
+    S('contact',0,{nav:'Reply',tone:'main',title:'Come and eat with us.',text:'Bring your parents, your children and whoever is alone today.',button:'Tell us you’re coming',link:'mailto:you@example.com',pic:'lantern'}),
+    S('footer',0,{tone:'color',text:'Eid Mubarak, from our home to yours.'})]}};
 const GROUPS=['background','headline','picture','button','scroll','edge','line','count','gallery','menu','cursor','opening'];
 let uid=0;const newId=()=>'s'+(++uid)+Math.random().toString(36).slice(2,6);
 const startSite=kind=>{const s=structuredClone(STARTS[kind]);return{v:1,kind,name:s.name,colors:s.colors,type:s.type,corners:s.corners,fx:Object.fromEntries(GROUPS.map(g=>[g,s.fx[g]||''])),sections:s.sections.map(x=>({id:newId(),...x})),own:{}}};
