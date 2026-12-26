@@ -1,5 +1,5 @@
 'use strict';
-// Six finished sites to start from. The businesses are made up. Quotes and addresses are left as honest blanks.
+// Finished sites to start from. The businesses are made up. Quotes and addresses are left as honest blanks.
 const S=(kind,design,o={})=>({kind,design,...o}),I=(t,p,x)=>({t,p,...(x?PICTURES[x.split('/')[0]]?{pic:x}:{x}:{})}),G=(...a)=>a.map(([t,pic])=>({t,pic})),W=(...a)=>a.map(t=>({t}));
 const ASK=I('Put a question people really ask here','Answer it in one or two plain sentences.');
 const STARTS={
@@ -152,7 +152,59 @@ const STARTS={
     S('story',0,{tone:'main',title:'The best time to plant it was twenty years ago. Saturday also works.'}),
     S('prices',0,{nav:'Give',title:'Chip in',items:[I('Water','Keeps one tree going all summer.','$10'),I('A tree','Dug, planted and staked.','$60'),I('A whole street','We bring the soup.','$900')],button:'Give a tree',link:'mailto:you@example.com'}),
     S('contact',1,{nav:'Ask',tone:'color',title:'Got an empty spot?',items:[I('Email','you@example.com'),I('Next digging day','First Saturday of the month')],button:'Ask for a tree',link:'mailto:you@example.com',pic:'tree'}),
-    S('footer',0,{text:'Please hug responsibly.'})]}};
+    S('footer',0,{text:'Please hug responsibly.'})]},
+  wedding:{label:'A wedding',name:'Meera & Kabir',colors:'blush',type:'grand',corners:'round',fx:{background:'silk',headline:'focus',picture:'settle',scroll:'approach',gallery:'pile',button:'shine',menu:'drawer',edge:'sScallopEdge',opening:'doors'},sections:[
+    S('opening',2,{title:'We are getting married, and you are coming.',text:'Two families, one very long table, and a band that takes requests.',button:'Say you will come',link:'#contact',pic:'ring',pics:['flower','cake','candle','gift']}),
+    S('countdown',0,{nav:'The day',tone:'soft',title:'Until we say yes',text:'Put your real date here. Everybody will check it twice.',button:'How to get there',link:'#place'}),
+    S('story',3,{nav:'Us',title:'We met over the wrong umbrella.',text:'It was raining, we both reached for the black one, and it belonged to neither of us. We gave it back nine years later.',pic:'umbrella'}),
+    S('timeline',0,{nav:'Plan',tone:'color',title:'How the day goes',items:[I('Four o’clock','Tea in the garden. Sit anywhere, aunts will move you.'),I('Five','The part with the rings. Tissues are under the chairs.'),I('Seven','Dinner. There is a second dinner at ten.'),I('Late','Dancing, until the neighbours join in.')]}),
+    S('gallery',0,{title:'What to expect',items:G(['Far too many flowers','flower'],['Three kinds of cake','cake'],['Candles everywhere','candle'],['A loud drum','dhol'],['Old songs','record'],['Balloons, for the children','balloon'])}),
+    S('map',0,{nav:'Place',tone:'soft',title:'Where it is',place:'12 Example Street, your town',text:'The garden gate is on the left. Follow the music.',items:[I('Parking','Behind the hall, free all day'),I('Staying over','Ask us, we kept some rooms')]}),
+    S('questions',0,{nav:'Questions',title:'Everybody asks',items:[I('What should I wear?','Something you can dance in.'),I('Can I bring the children?','Please do. They get their own table and their own cake.'),I('What about presents?','You are the present. The cake is also happy to be photographed.')]}),
+    S('contact',0,{nav:'Reply',tone:'main',title:'Will we see you there?',text:'Tell us by the end of the month, and which song gets you dancing.',button:'Yes, we are coming',link:'mailto:you@example.com',pic:'cake'}),
+    S('footer',0,{tone:'color',text:'With love, and extra dessert.'})]},
+  menu:{label:'A cafe menu',name:'Tiffin Room',colors:'spice',type:'soft',corners:'round',fx:{background:'bLanterns',headline:'hPopcorn',picture:'bob',scroll:'unfold',button:'squash',menu:'pill',edge:'sWaveEdge',opening:'squares'},sections:[
+    S('opening',3,{title:'Lunch, stacked the old way.',text:'Three boxes, one handle, and something new in the bottom one every day.',button:'See the menu',link:'#prices',pic:'tiffin',pics:['chilli','dosa','cup','teapot']}),
+    S('prices',2,{nav:'Menu',title:'On today',items:[{t:'Paper dosa',p:'As tall as a small child. Two chutneys.',x:'₹120',pic:'dosa'},{t:'The full tiffin',p:'Dal, rice, a dry sabzi and a surprise.',x:'₹180',pic:'tiffin'},{t:'Chilli toast',p:'Cheese does most of the work.',x:'₹90',pic:'chilli'},{t:'Cutting chai',p:'Half a glass, twice as strong.',x:'₹20',pic:'cup'},{t:'Pot for the table',p:'For staying longer than you planned.',x:'₹90',pic:'teapot'},{t:'Something sweet',p:'Ask. It changes, and it runs out.',x:'₹70',pic:'donut'}]}),
+    S('story',1,{nav:'Story',tone:'main',title:'It began with one extra box.',text:'Amma always packed lunch for one more person than we were. Someone always turned up. After thirty years we gave them chairs.',pic:'tiffin/2'}),
+    S('calculator',0,{nav:'Order',title:'Feeding a few?',items:[I('Dosas','Crisp ones, made while you wait.','₹120'),I('Full tiffins','One per hungry person.','₹180'),I('Chai','Nobody has just one.','₹20')],text:'Add it up here, then call and we will start cooking.',button:'Order by email',link:'mailto:you@example.com'}),
+    S('quotes',1,{tone:'soft',items:[{t:'I came for chai and left after dinner.',p:'A regular, third table on the left'},{t:'The bottom box was the best box.',p:'Somebody’s uncle'}]}),
+    S('map',1,{nav:'Find us',title:'Follow the smell',place:'12 Example Street, your town',text:'Open every day but Tuesday, noon until the dosa batter is gone.'}),
+    S('footer',2,{tone:'color',text:'Bring the box back.',pic:'chilli'})]},
+  resume:{label:'A resume',name:'Ira Sen',colors:'cobalt',type:'crisp',corners:'soft',fx:{background:'lines',headline:'stretch',picture:'tilt',scroll:'drift',button:'arrow',menu:'under',line:'sSideLine',opening:'blinds'},sections:[
+    S('opening',0,{title:'I make complicated things feel obvious.',text:'Ira Sen, product designer. Looking for a small team with a hard problem.',button:'Write to me',link:'#contact',pic:'laptop'}),
+    S('numbers',0,{title:'The short version',items:[{t:'7',p:'Years of making things people use on bad days.'},{t:'23',p:'Products shipped. Two of them on time.'},{t:'1',p:'Rule: ask what it is for.'}]}),
+    S('timeline',1,{nav:'Work',tone:'color',title:'Where I have been',items:[I('Now','Lead designer at a company you should write here.'),I('Before','Made a bank app that grandmothers finished first.'),I('Earlier','Redesigned a hospital sign. People stopped getting lost.'),I('First job','Sold shoes. Learned to listen.')]}),
+    S('features',2,{nav:'Projects',title:'Three things I am proud of',items:[I('A form with one question','It used to have thirty-one. Nobody missed the other thirty.','pencil'),I('A map for a messy building','Drawn on the floor, so you cannot lose it.','pin'),I('A clock for people who hate clocks','It only says early, fine or run.','clock')]}),
+    S('steps',0,{nav:'How I work',tone:'soft',title:'What working with me is like',items:[I('I ask a lot','For about a week. Then I stop.'),I('I draw early','Ugly and fast, so it is easy to say no.'),I('I stay','Until it works for the person who hates it most.')]}),
+    S('contact',0,{nav:'Contact',tone:'main',title:'Got a hard problem?',text:'Send me two lines about it. I answer within a day.',button:'Write to me',link:'mailto:you@example.com',pic:'briefcase'}),
+    S('footer',1,{text:'References on request. My mother is not one of them.'})]},
+  game:{label:'A game',name:'Pocket Quest',colors:'neon',type:'wide',corners:'lined',fx:{background:'stars',headline:'decode',picture:'stamp',scroll:'portal',gallery:'index',button:'keycap',cursor:'stickers',edge:'sBattlements',opening:'count'},sections:[
+    S('opening',4,{title:'Small hero. Big stairs.',text:'A platform game you can finish on one bus ride. Nobody ever has.',button:'Play it',link:'#contact',pic:'gamepad'}),
+    S('ticker',1,{items:W('Jump','Miss','Jump again','Find the key','Lose the key','One more go')}),
+    S('features',1,{nav:'The game',title:'Easy to start, rude to finish',items:[I('One button','You can jump. That is the whole manual.','gamepad'),I('Coins that run away','They saw you coming.','coin'),I('Forty tiny floors','Each one built by somebody who was in a mood.','stairs')]}),
+    S('story',0,{tone:'color',title:'The princess is fine. She is on floor forty, waiting for you to get good.'}),
+    S('gallery',1,{nav:'Look',title:'Things you will meet',items:G(['A coin with opinions','coin'],['The first ghost','ghost'],['The good key','key'],['A shortcut, maybe','stairs'],['What you win','trophy'],['Your lift home','rocket'])}),
+    S('music',0,{nav:'Music',tone:'soft',title:'It sounds like this',text:'Add your own songs here. Made on one old keyboard, mostly at night.',pic:'cassette',items:[I('Floor one','You still have hope'),I('Floor thirty-nine','You had hope')]}),
+    S('contact',0,{nav:'Play',tone:'main',title:'Ready to lose?',text:'Put the link to your game on this button.',button:'Play it',link:'https://example.com',pic:'trophy'}),
+    S('footer',0,{tone:'color',text:'Game over. Try again.'})]},
+  birthday:{label:'A birthday',name:'Zoya is six',colors:'lemon',type:'chunky',corners:'round',fx:{background:'bBalloons',headline:'hJackInTheBox',picture:'swing',scroll:'shift',button:'ring',cursor:'burst',opening:'brush'},sections:[
+    S('opening',6,{title:'Come and be loud with us.',text:'There will be cake. There will be a second cake, in case of the first.',button:'I am coming',link:'#contact',pic:'cake',pics:['balloon','hat','gift','cone']}),
+    S('countdown',1,{nav:'When',tone:'color',title:'She is counting. Out loud.',text:'Put the date of your party here.'}),
+    S('steps',1,{nav:'Plan',title:'The plan, such as it is',items:[I('Arrive','Shoes off, hats on.'),I('Run around','Until somebody falls over laughing.'),I('Cake','One song first. Everybody knows it.'),I('Go home','With a bag of things that make noise. Sorry.')]}),
+    S('features',3,{title:'There will also be',items:[I('Balloons','More than is sensible.','balloon'),I('A treasure hunt','The map was drawn by a six year old.','pin'),I('Ice cream','For grown-ups too, if they ask nicely.','cone')]}),
+    S('map',0,{nav:'Where',tone:'soft',title:'Follow the balloons',place:'12 Example Street, your town',text:'Ring twice. Nobody will hear the first one.',items:[I('Bring','Socks, and one good joke'),I('Leave','Whenever they fall asleep')]}),
+    S('contact',0,{nav:'Reply',tone:'main',title:'Are you coming?',text:'Tell us how many, and if anybody can’t eat something.',button:'Yes, save me cake',link:'mailto:you@example.com',pic:'gift'}),
+    S('footer',0,{tone:'color',text:'Zoya says hi.'})]},
+  fest:{label:'A college fest',name:'Ruckus',colors:'orchid',type:'tall',corners:'sharp',fx:{background:'bStageLights',headline:'hTrampoline',picture:'spin',scroll:'tip',button:'pour',menu:'layers',line:'sTopLine',edge:'sTornEdge',opening:'toss'},sections:[
+    S('opening',10,{title:'Three days. No lectures.',text:'Bands, bad dancing, and one very serious cooking contest.',button:'Get a pass',link:'#prices',pics:['mic','dhol','trophy']}),
+    S('ticker',0,{tone:'color',items:W('Battle of bands','Street play','Dhol off','Robot football','Open mic','Midnight maggi')}),
+    S('countdown',0,{nav:'When',title:'Classes end in',text:'Put the day your fest starts here.',button:'Get a pass',link:'#prices'}),
+    S('timeline',1,{nav:'Days',tone:'soft',title:'What happens when',items:[I('Friday','Opening night. Whoever has the loudest dhol starts it.'),I('Saturday','Contests all day. Bands when it gets dark.'),I('Sunday','Finals, prizes, and a long goodbye.'),I('Monday','We don’t talk about Monday.')]}),
+    S('features',0,{nav:'Events',title:'Pick your ruckus',items:[I('On the stage','Bands, dance crews and brave first timers.','mic'),I('On the field','Football with robots. The robots are winning.','ball'),I('On the plate','One stove, one hour, one onion.','chilli'),I('On the wall','Paint something. It stays until next year.','gulal')]}),
+    S('prices',0,{nav:'Passes',tone:'color',title:'Get in',items:[I('One day','Pick the best one. Good luck.','₹199'),I('All three','Sleep is not included.','₹449'),I('Whole hostel','Twenty people and one group chat.','₹6,999')],button:'Get a pass',link:'mailto:you@example.com'}),
+    S('contact',0,{nav:'Help',tone:'main',title:'Want to run something?',text:'We need stage hands, poster people and one calm person.',button:'Join the team',link:'mailto:you@example.com',pic:'speaker'}),
+    S('footer',0,{tone:'color',text:'See you in the front row.'})]}};
 const GROUPS=['background','headline','picture','button','scroll','edge','line','count','gallery','menu','cursor','opening'];
 let uid=0;const newId=()=>'s'+(++uid)+Math.random().toString(36).slice(2,6);
 const startSite=kind=>{const s=structuredClone(STARTS[kind]);return{v:1,kind,name:s.name,colors:s.colors,type:s.type,corners:s.corners,fx:Object.fromEntries(GROUPS.map(g=>[g,s.fx[g]||''])),sections:s.sections.map(x=>({id:newId(),...x})),own:{}}};

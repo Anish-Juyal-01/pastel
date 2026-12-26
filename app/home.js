@@ -50,14 +50,16 @@ stage.addEventListener('click',()=>{if(view==='home'){setSite(clone(look));fresh
 
 /* ---------- finished designs ---------- */
 // Six frames on the wall, three sets of designs to hang in them
-const SHELVES=[['Sell something',['product','shop','drink','gadget','scoops','app']],['Show your work',['portfolio','photo','studio','magazine','radio','museum']],['Bring people in',['event','supper','travel','club','course','trees']]],HUNG=SHELVES.flatMap(s=>s[1]);
+const SHELVES=[['Sell something',['product','shop','drink','gadget','scoops','app']],['Show your work',['portfolio','photo','studio','magazine','radio','museum']],['Bring people in',['event','supper','travel','club','course','trees']],['Big days and more',['wedding','birthday','fest','menu','resume','game']]],HUNG=SHELVES.flatMap(s=>s[1]);
 $('.kinds').innerHTML=SHELVES.map(([n],i)=>`<button type="button" role="tab" data-shelf="${i}">${n}</button>`).join('');
 let shelf=-1;function hang(n){if(n===shelf)return;$('.posters').classList.toggle('rev',n<shelf);shelf=n;$$('.kinds button').forEach((b,i)=>b.setAttribute('aria-selected',i===n));$$('.poster').forEach((p,i)=>p.classList.toggle('hung',(i/6|0)===n));$('.kinds').classList.toggle('rev',$('.posters').classList.contains('rev'));lightTab()}
-const lightTab=()=>{const k=$('.kinds'),b=$('[aria-selected=true]',k);if(!b)return;k.style.setProperty('--from',b.offsetLeft+'px');k.style.setProperty('--to',k.clientWidth-b.offsetLeft-b.offsetWidth+'px')};
+const lightTab=()=>{const k=$('.kinds'),b=$('[aria-selected=true]',k);if(!b)return;k.style.setProperty('--from',b.offsetLeft+'px');k.style.setProperty('--to',k.clientWidth-b.offsetLeft-b.offsetWidth+'px');
+  // On a phone the row is wider than the screen, so it slides until the chosen one is in view
+  const room=k.parentNode.clientWidth||innerWidth,W=k.offsetWidth;k.style.setProperty('--slide',narrow()?(W<room-20?(room-W)/2:Math.min(10,Math.max(room-W-10,room/2-b.offsetLeft-b.offsetWidth/2)))+'px':'0px')};
 // The pictures turn into their frames the first time somebody gets here
 new IntersectionObserver(([e],o)=>{if(e.isIntersecting){$('.designs').classList.add('seen');o.disconnect()}},{rootMargin:'0px 0px -45% 0px'}).observe($('.posters').parentNode)
 $('.kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.shelf;if(narrow())$('.posters').scrollTo({left:n*6*$('.posters').clientWidth,behavior:CALM?'instant':'smooth'});else hang(n)});
-$('.kinds').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const b=$$('.kinds button')[(shelf+d+3)%3];b.focus();b.click()});
+$('.kinds').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const b=$$('.kinds button')[(shelf+d+SHELVES.length)%SHELVES.length];b.focus();b.click()});
 $('.posters').innerHTML=HUNG.map((k,i)=>{const s=STARTS[k];return`<button type="button" class="poster${i%6>2?' low':''}" data-kind="${k}" style="--pb:${setOf(s.colors).bg};--col:${i%3};--row:${i%6/3|0}"><span class="shot"><img src="app/shots/${k}-top.webp" alt="The ${esc(s.name)} design" decoding="async" width="640" height="416"></span><span class="name"><b>${esc(s.label)}<span>: ${esc(s.name)}</span></b><em>Use this one</em></span></button>`}).join('');
 const measure=()=>{$$('.poster').forEach(p=>p.style.setProperty('--h',$('.shot',p).offsetHeight+'px'));lightTab()};
 $('.posters').addEventListener('click',e=>{const p=e.target.closest('.poster');if(!p)return;setSite(startSite(p.dataset.kind));openNow='colors';enter($('.shot',p).getBoundingClientRect(),$('img',p).src)});
