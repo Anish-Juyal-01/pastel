@@ -14,4 +14,4 @@ let offered=null;async function meetRemix(){const m=/^#remix=(.+)$/.exec(locatio
 act.noGift=()=>{offered=null;$('#gift').close()};
 act.takeGift=()=>{const s=offered;act.noGift();if(!s)return;stopDemo();setSite(s);openNow='colors';enter()};
 addEventListener('hashchange',meetRemix);meetRemix();
-for(const q of['#finish','#remix','#gift'])$(q).addEventListener('click',e=>{if(e.target===$(q))$(q).close()});
+for(const q of['#finish','#remix','#gift','#publish'])$(q).addEventListener('click',e=>{if(e.target===$(q))$(q).close()});

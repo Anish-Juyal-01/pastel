@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Connected | Pastel</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center;background:#ffd3e0;color:#3b0d2a;font:500 1.15rem/1.5 system-ui,sans-serif}h1{margin:0;font-size:2.2rem;line-height:1.1}p{margin:0;max-width:34ch}a{color:inherit}</style></head>
+<body><h1>One moment</h1><p>Going back to Pastel.</p>
+<script>
+// Vercel sends people here after they say yes. The builder is waiting in another tab and takes it from there
+(function(){var q=new URLSearchParams(location.search),h=document.querySelector('h1'),p=document.querySelector('p');history.replaceState(null,'',location.pathname);
+  if(!q.get('code')){h.textContent='That did not finish';p.textContent='Close this window and press Publish in Pastel again.';return}
+  var c=new BroadcastChannel('pastel-publish');c.onmessage=function(e){if(e.data&&e.data.got){h.textContent='Connected';p.textContent='You can close this window. Pastel is putting your site online.';setTimeout(function(){close()},900)}};
+  c.postMessage({code:q.get('code'),state:q.get('state')});
+  setTimeout(function(){if(h.textContent==='One moment'){h.textContent='Pastel is not open';p.innerHTML='Your site is safe in the browser you made it in. <a href="/">Open Pastel</a> and press Publish again.'}},4000)})();
+</script></body></html>

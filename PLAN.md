@@ -57,6 +57,18 @@ Built one at a time, each finished before the next. Nothing goes live until it h
 7. **New designs and seasonal looks.**
 8. **Publish to the person's own Vercel account.** The files go straight from their browser to Vercel. Our server only swaps the sign-in code for a key that lasts one hour, and keeps nothing.
 
+### Switching publishing on (needs the owner's Vercel account)
+
+The button stays hidden until these are done.
+
+1. On vercel.com, open Integrations, then Integrations Console, then Create. It asks for a name, a short address name (the slug), a logo, a contact and support email, and links to terms and a privacy page.
+2. Redirect URL: `https://pastel-anish.vercel.app/connected.html`
+3. Permissions: Deployments read and write, Projects read and write. Nothing else.
+4. In the Pastel project's settings, add three environment variables: `PUBLISH_SLUG`, `PUBLISH_ID` (client id), `PUBLISH_SECRET` (client secret). Mark the secret as sensitive.
+5. Deploy again.
+
+If the site ever moves to another address, change `HOME` in `api/publish.mjs` and the redirect URL.
+
 Not in it: accounts, a shop with payments, forms that collect messages.
 
 ## What you can choose
