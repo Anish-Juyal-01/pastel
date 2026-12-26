@@ -3,7 +3,7 @@
 // An id that starts with s has sound, one that starts with m is silent. The files live in the browser's database, never inside the site itself
 const CLIP=/^clip:[sm]\w{1,20}\.(mp4|webm|gif)$/,LINK=/^(yt:[\w-]{11}|vm:\d{5,12}(\/[0-9a-f]{6,16})?)(\/tall)?$/,THUMB=/^https:\/\/i\.vimeocdn\.com\/[\w./%?=&-]+$/;
 const KINDS={mp4:'video/mp4',webm:'video/webm',gif:'image/gif'},isClip=v=>CLIP.test(v),isMine=v=>/^(own|clip):/.test(v);
-const clipsIn=site=>[...new Set(JSON.stringify([site.sections,site.pages]).match(/clip:[sm]\w{1,20}\.(mp4|webm|gif)/g)||[])];
+const clipsIn=site=>[...new Set(JSON.stringify([site.sections,site.pages]).match(/(clip:[sm]\w{1,20}\.(mp4|webm|gif)|song:s\w{1,20}\.(mp3|m4a|ogg|wav))/g)||[])];
 
 /* ---------- where uploaded files are kept ---------- */
 const clips={},clipURLs={};
@@ -13,7 +13,7 @@ async function clipBlob(v){const id=v.slice(5);if(!clips[id])try{const b=await c
 async function clipURL(v){const b=await clipBlob(v);return b?clipURLs[v]||=URL.createObjectURL(b):''}
 // Says whether the browser could keep it. Without that it still works until the page is closed
 async function saveClip(v,blob){const id=v.slice(5),b=clips[id]=new Blob([blob],{type:KINDS[id.split('.')[1]]});try{await clipDo('readwrite',s=>s.put(b,id));return true}catch{return false}}
-async function dropClips(text){try{const keys=await clipDo('readonly',s=>s.getAllKeys()),old=keys.filter(id=>!text.includes('clip:'+id));if(old.length)await clipDo('readwrite',s=>{old.forEach(id=>s.delete(id))})}catch{}}
+async function dropClips(text){try{const keys=await clipDo('readonly',s=>s.getAllKeys()),old=keys.filter(id=>!text.includes(':'+id));if(old.length)await clipDo('readwrite',s=>{old.forEach(id=>s.delete(id))})}catch{}}
 
 /* ---------- links ---------- */
 function filmOf(text){let u;try{u=new URL(/^https?:/i.test(text.trim())?text.trim():'https://'+text.trim())}catch{return''}const h=u.hostname.replace(/^(www|m|music)\./,''),p=u.pathname.split('/').filter(Boolean);let v='';

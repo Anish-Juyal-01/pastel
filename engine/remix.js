@@ -2,7 +2,7 @@
 // A whole design inside a link. Nothing is stored anywhere: the part after # never even reaches the server.
 // Own pictures and videos are far too big for a link, so a flower stands in for them.
 const REMIX_MOST=400000;
-function forRemix(site){const j=structuredClone(site);j.own={};delete j.meta;return JSON.stringify(j).replace(/"(own|clip):[^"]*"/g,'"flower"')}
+function forRemix(site){const j=structuredClone(site);j.own={};delete j.meta;return JSON.stringify(j).replace(/"song:[^"]*"/g,'""').replace(/"(own|clip):[^"]*"/g,'"flower"')}
 const through=async(bytes,stream)=>new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
 async function remixCode(site){const b=await through(new TextEncoder().encode(forRemix(site)),new CompressionStream('deflate-raw'));let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 // Links come from anybody, so a small link that unpacks into something huge is stopped on the way, and openSite checks the rest

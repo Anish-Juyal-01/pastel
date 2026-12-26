@@ -2,7 +2,7 @@
 // The way out of the builder: take the files, or pass the design on as a link that anybody can open and change.
 act.finish=()=>{stopEdit();$('#finish').showModal()};act.noFinish=()=>$('#finish').close();
 act.take=()=>{act.noFinish();act.download()};
-act.remix=async()=>{const n=JSON.stringify([site.sections,site.pages]).match(/"(own|clip):/g)?.length,link=location.origin+location.pathname+'#remix='+await remixCode(clone(site)),box=$('#remix');act.noFinish();$('input',box).value=link;$('.todo',box).hidden=!n;$('.todo',box).textContent=n?'Your own pictures and videos are too big for a link, so a flower stands in for them.':'';$('[data-do=share]',box).hidden=!navigator.share;box.showModal();$('input',box).select()};
+act.remix=async()=>{const n=JSON.stringify([site.sections,site.pages]).match(/"(own|clip|song):/g)?.length,link=location.origin+location.pathname+'#remix='+await remixCode(clone(site)),box=$('#remix');act.noFinish();$('input',box).value=link;$('.todo',box).hidden=!n;$('.todo',box).textContent=n?'Your own pictures, videos and songs are too big for a link. A flower stands in for them.':'';$('[data-do=share]',box).hidden=!navigator.share;box.showModal();$('input',box).select()};
 act.noRemix=()=>$('#remix').close();
 act.copyRemix=async()=>{const i=$('#remix input');try{await navigator.clipboard.writeText(i.value)}catch{i.select();document.execCommand('copy')}say('Link copied.')};
 act.share=()=>navigator.share({title:site.name,text:`Remix my design “${site.name}” in Pastel`,url:$('#remix input').value}).catch(()=>{});

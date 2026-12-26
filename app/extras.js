@@ -21,5 +21,17 @@ async function photoColors(f){try{const b=await createImageBitmap(f),k=Math.min(
     const s=document.createElement('canvas'),y=s.getContext('2d',{willReadFrequently:true});s.width=s.height=72;y.drawImage(c,0,0,72,72);photoNow={url:c.toDataURL('image/webp',.8),sets:setsFromPixels(y.getImageData(0,0,72,72).data)};wallFam='Photo';wall.open?drawWall():act.wall()}catch(e){console.warn(e);say('That file could not be opened as a picture. Try a JPG or PNG.')}}
 act.photo=()=>askFile('colors','photo');
 
-function extraDo(d){if('sound'in d){change(s=>{if(d.sound)s.sound=d.sound;else delete s.sound},{quiet:true});if(d.sound)blip(SOUNDS[d.sound][1]);return true}
+/* ---------- sections that do something ---------- */
+const localTime=iso=>{const d=new Date(iso);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+function partFields(s){if(s.kind==='countdown')return`<label class="field"><span>Counting down to</span><input type="datetime-local" data-moment="${s.id}" value="${localTime(whenOf(s))}"></label>`;
+  if(s.kind==='map')return`<label class="field"><span>The address or place</span><input data-write="${s.id}.place" value="${esc(s.place||'')}" maxlength="120" placeholder="Eiffel Tower, Paris" autocomplete="off"></label>`;
+  if(s.kind==='music')return`<p class="sub">Song files</p><div class="chips">${(s.items||[]).map((x,i)=>button('',`data-songfile="song:${s.id}:${i}"`,!!x.song,esc(x.t||'Song '+(i+1))+(x.song?'':': choose'))).join('')}</div><p class="sub">Only use music you made, or are allowed to use.</p>`;
+  if(s.kind==='calculator')return'<p class="sub">Click a price on your page to change it. The sum follows.</p>';return''}
+$('.parts').addEventListener('change',e=>{const id=e.target.dataset.moment;if(!id||!e.target.value)return;const v=new Date(e.target.value).toISOString();change(s=>{s.sections.find(x=>x.id===id).when=v})});
+async function placeSong(f,to){const[,id,i]=to.split(':'),mb=f.size/1048576,kind={'audio/mpeg':'mp3','audio/mp3':'mp3','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/aac':'m4a','audio/ogg':'ogg','audio/wav':'wav','audio/x-wav':'wav'}[f.type]||(/\.(mp3|m4a|ogg|wav)$/i.exec(f.name)||[])[1]?.toLowerCase();
+  if(!kind){say('Choose an MP3, M4A, OGG or WAV file.');return}if(mb>BIGGEST){say(`That song is ${Math.round(mb)} MB. The most is ${BIGGEST} MB. An MP3 is much smaller.`);return}const v=`song:s${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}.${kind}`,blob=new Blob([f],{type:KINDS[kind]}),u=URL.createObjectURL(blob),a=new Audio;
+  try{await Promise.race([new Promise((ok,no)=>{a.onloadedmetadata=ok;a.onerror=no;a.src=u}),rest(9000).then(()=>{throw 0})])}catch{say('This browser can’t play that file. Try an MP3.');return}finally{a.removeAttribute('src');URL.revokeObjectURL(u)}
+  const kept=await saveClip(v,blob);change(s=>{const x=s.sections.find(y=>y.id===id)?.items?.[+i];if(x)x.song=v});say(kept?'Your song is in. Press “Try it” to hear it on your page.':'Your song is in, but this browser has no room to keep it. Download your site before you close this page.')}
+
+function extraDo(d){if(d.songfile){askFile(d.songfile,'song');return true}if('sound'in d){change(s=>{if(d.sound)s.sound=d.sound;else delete s.sound},{quiet:true});if(d.sound)blip(SOUNDS[d.sound][1]);return true}
   if('icon'in d||'card'in d){const k='icon'in d?'icon':'card',v=d[k];if(v==='own')askFile('meta.'+k,'photo');else change(s=>write(s,'meta.'+k,v));return true}return false}
