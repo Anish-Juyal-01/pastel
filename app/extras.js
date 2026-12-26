@@ -23,7 +23,10 @@ act.photo=()=>askFile('colors','photo');
 
 /* ---------- sections that do something ---------- */
 const localTime=iso=>{const d=new Date(iso);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
-function partFields(s){if(s.kind==='countdown')return`<label class="field"><span>Counting down to</span><input type="datetime-local" data-moment="${s.id}" value="${localTime(whenOf(s))}"></label>`;
+// One line of every job can be marked, and gets a handwritten note
+const markFields=s=>(s.items||[]).map((x,i)=>`<p class="sub"><b>${esc(x.t||'Part '+(i+1))}</b></p><label class="field"><span>The line to mark</span><input data-write="${s.id}.items.${i}.key" value="${esc(x.key||'')}" maxlength="200" placeholder="Nothing marked"></label><div class="chips">${Object.keys(MARKS).map(m=>button('',`data-mark="${s.id}:${i}:${m}"`,(x.mark||'light')===m,MARKS[m])).join('')}</div><label class="field"><span>Note in the margin</span><input data-write="${s.id}.items.${i}.note" value="${esc(x.note||'')}" maxlength="80" placeholder="No note"></label>`).join('');
+$('.parts').addEventListener('click',e=>{const b=e.target.closest('[data-mark]');if(!b)return;const[id,i,m]=b.dataset.mark.split(':');change(s=>{const x=s.sections.find(y=>y.id===id)?.items?.[+i];if(x)x.mark=m})});
+function partFields(s){if(isPaper(s)&&s.kind!=='contact')return markFields(s);if(s.kind==='countdown')return`<label class="field"><span>Counting down to</span><input type="datetime-local" data-moment="${s.id}" value="${localTime(whenOf(s))}"></label>`;
   if(s.kind==='map')return`<label class="field"><span>The address or place</span><input data-write="${s.id}.place" value="${esc(s.place||'')}" maxlength="120" placeholder="Eiffel Tower, Paris" autocomplete="off"></label>`;
   if(s.kind==='music')return`<p class="sub">Song files</p><div class="chips">${(s.items||[]).map((x,i)=>button('',`data-songfile="song:${s.id}:${i}"`,!!x.song,esc(x.t||'Song '+(i+1))+(x.song?'':': choose'))).join('')}</div><p class="sub">Only use music you made, or are allowed to use.</p>`;
   if(s.kind==='calculator')return'<p class="sub">Click a price on your page to change it. The sum follows.</p>';return''}

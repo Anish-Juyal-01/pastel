@@ -1,6 +1,6 @@
 'use strict';
 // Finished sites to start from. The businesses are made up. Quotes and addresses are left as honest blanks.
-const S=(kind,design,o={})=>({kind,design,...o}),I=(t,p,x)=>({t,p,...(x?PICTURES[x.split('/')[0]]?{pic:x}:{x}:{})}),G=(...a)=>a.map(([t,pic])=>({t,pic})),W=(...a)=>a.map(t=>({t}));
+const S=(kind,design,o={})=>({kind,design,...o}),I=(t,p,x)=>({t,p,...(x?PICTURES[x.split('/')[0]]?{pic:x}:{x}:{})}),G=(...a)=>a.map(([t,pic])=>({t,pic})),W=(...a)=>a.map(t=>({t})),J=(x,t,p,key,note,mark)=>({x,t,...(p?{p}:{}),...(key?{key}:{}),...(note?{note}:{}),...(mark?{mark}:{})});
 const ASK=I('Put a question people really ask here','Answer it in one or two plain sentences.');
 const STARTS={
   product:{label:'A product',name:'Monsoon',colors:'storm',type:'bold',corners:'soft',fx:{background:'rain',headline:'rise',picture:'swing',scroll:'stack',gallery:'depth',button:'squash',opening:'curtain'},sections:[
@@ -171,14 +171,12 @@ const STARTS={
     S('quotes',1,{tone:'soft',items:[{t:'I came for chai and left after dinner.',p:'A regular, third table on the left'},{t:'The bottom box was the best box.',p:'Somebody’s uncle'}]}),
     S('map',1,{nav:'Find us',title:'Follow the smell',place:'12 Example Street, your town',text:'Open every day but Tuesday, noon until the dosa batter is gone.'}),
     S('footer',2,{tone:'color',text:'Bring the box back.',pic:'chilli'})]},
-  resume:{label:'A resume',name:'Ira Sen',colors:'cobalt',type:'crisp',corners:'soft',fx:{background:'lines',headline:'stretch',picture:'tilt',scroll:'drift',button:'arrow',menu:'under',line:'sSideLine',opening:'blinds'},sections:[
-    S('opening',0,{title:'I make complicated things feel obvious.',text:'Ira Sen, product designer. Looking for a small team with a hard problem.',button:'Write to me',link:'#contact',pic:'laptop'}),
-    S('numbers',0,{title:'The short version',items:[{t:'7',p:'Years of making things people use on bad days.'},{t:'23',p:'Products shipped. Two of them on time.'},{t:'1',p:'Rule: ask what it is for.'}]}),
-    S('timeline',1,{nav:'Work',tone:'color',title:'Where I have been',items:[I('Now','Lead designer at a company you should write here.'),I('Before','Made a bank app that grandmothers finished first.'),I('Earlier','Redesigned a hospital sign. People stopped getting lost.'),I('First job','Sold shoes. Learned to listen.')]}),
-    S('features',2,{nav:'Projects',title:'Three things I am proud of',items:[I('A form with one question','It used to have thirty-one. Nobody missed the other thirty.','pencil'),I('A map for a messy building','Drawn on the floor, so you cannot lose it.','pin'),I('A clock for people who hate clocks','It only says early, fine or run.','clock')]}),
-    S('steps',0,{nav:'How I work',tone:'soft',title:'What working with me is like',items:[I('I ask a lot','For about a week. Then I stop.'),I('I draw early','Ugly and fast, so it is easy to say no.'),I('I stay','Until it works for the person who hates it most.')]}),
-    S('contact',0,{nav:'Contact',tone:'main',title:'Got a hard problem?',text:'Send me two lines about it. I answer within a day.',button:'Write to me',link:'mailto:you@example.com',pic:'briefcase'}),
-    S('footer',1,{text:'References on request. My mother is not one of them.'})]},
+  resume:{label:'A resume',name:'Ira Sen',colors:'desk',type:'quiet',corners:'sharp',fx:{button:'arrow'},sections:[
+    S('opening',ONPAPER,{title:'Ira Sen',text:'Product designer in Pune. you@example.com, 000 000 0000',items:[J('2022 to now','Lead designer, Northline Bank','Runs a team of four. Set up weekly tests with customers over 60.','Cut the loan form from 31 questions to 9.','this one took two years. ask me why'),J('2019 to 2022','Product designer, Medway Hospitals','Redrew the signs and the visitor app for three buildings.','Missed appointments fell by a fifth.','proudest of this'),J('2017 to 2019','Junior designer, Fold Studio','Packaging, two shop websites, and every icon nobody else wanted.')]}),
+    S('paper',1,{nav:'Projects',title:'Projects',items:[J('2024','A loan form for people in a hurry','Tested with 140 people in six branches. Nine questions, one per screen.','Four in five now finish it on their phone.','bring me your worst form','line'),J('2021','Signs for a hospital with no straight corridors','Colored lines on the floor, and words a tired visitor can read.','Visitors stopped asking the front desk for the lifts.'),J('2018','A new box for a hundred-year-old tea','Folds flat, uses no glue, and costs less than the old one.')]}),
+    S('paper',0,{nav:'Study',title:'Study and tools',items:[J('2013 to 2017','Communication design, National Institute','Final project, shown at the graduate exhibition.','A bus map you can read while running.','still my favourite','line'),J('Every day','Figma, paper prototypes, basic HTML and CSS','Comfortable running interviews and small surveys.'),J('Speaks','English, Hindi, Bengali','')]}),
+    S('contact',ONNOTE,{nav:'Contact',title:'Looking for a small team with a hard problem.',text:'Free from March. I answer within a day.',button:'Write to me',link:'mailto:you@example.com'}),
+    S('footer',1,{text:'References on request.'})]},
   game:{label:'A game',name:'Pocket Quest',colors:'neon',type:'wide',corners:'lined',fx:{background:'stars',headline:'decode',picture:'stamp',scroll:'portal',gallery:'index',button:'keycap',cursor:'stickers',edge:'sBattlements',opening:'count'},sections:[
     S('opening',4,{title:'Small hero. Big stairs.',text:'A platform game you can finish on one bus ride. Nobody ever has.',button:'Play it',link:'#contact',pic:'gamepad'}),
     S('ticker',1,{items:W('Jump','Miss','Jump again','Find the key','Lose the key','One more go')}),

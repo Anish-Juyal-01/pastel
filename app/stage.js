@@ -42,7 +42,7 @@ async function apply(b){const a=shown;if(a&&a.on!==b.on)fresh=true;
   if(type)await Promise.all([fontIn(PG.document,b.type),fontIn(document,b.type)]);const src=body?await pictures(b,fresh):null,rest1=fresh&&body;
   const dye=()=>{PG.document.documentElement.style.cssText=varsCSS(b)},onlyColor=cols&&!body;if(onlyColor){await recolor(b,dye,()=>wear(b));shown=b}else{shown=b;wear(b);dye()}
   if(body){const html=PG.document.documentElement,y=PG.scrollY,t=PG.document.createElement('template');t.innerHTML=bodyHTML(b,{edit:true,src});const reels=[...PG.document.querySelectorAll('main video.im')];for(const v of t.content.querySelectorAll('video.im')){const i=reels.findIndex(r=>r.getAttribute('src')===v.getAttribute('src'));if(i>=0)v.replaceWith(reels.splice(i,1)[0])}GR.stopAll();recolorN++;PG.document.body.querySelector('.nav').replaceWith(t.content.querySelector('.nav'));PG.document.body.querySelector('main').replaceWith(t.content.querySelector('main'));
-    if(fresh){PG.scrollTo({top:0,behavior:'instant'});GR.start(b.fx,['opening']);PG.ownMoves()}else{html.classList.add('still');GR.start(b.fx,['opening'],true);PG.scrollTo({top:y,behavior:'instant'});PG.ownMoves(true);setTimeout(()=>html.classList.remove('still'),160)}PG.ownVideos(true);PG.ownParts(true);fresh=false;if(rest1)recolor(b)}
+    if(fresh){PG.scrollTo({top:0,behavior:'instant'});GR.start(b.fx,['opening']);PG.ownMoves()}else{html.classList.add('still');GR.start(b.fx,['opening'],true);PG.scrollTo({top:y,behavior:'instant'});PG.ownMoves(true);setTimeout(()=>html.classList.remove('still'),160)}PG.ownVideos(true);PG.ownParts(true);PG.ownInk();fresh=false;if(rest1)recolor(b)}
   else{for(const g of GROUPS)if(a.fx[g]!==b.fx[g])GR.use(g,b.fx[g]);PG.ownVideos(true)}
   if(type)[60,400,900].forEach(ms=>setTimeout(()=>GR.fit(),ms));if(cols&&body)GR.redraw()}
 
@@ -67,9 +67,9 @@ let marked=null;function mark(p){marked=p;const b=$('.box');if(!p||!p.el.isConne
 function sectionDo(a,id,v){stopEdit();const at=s=>s.sections.findIndex(x=>x.id===id);change(s=>{const i=at(s),x=s.sections[i];if(!x)return;
     if(a==='design'){x.design=v;for(const k in x.at)unplace(x,k)}if(a==='tone')x.tone=v;
     if(a==='up'&&i>0)s.sections.splice(i-1,0,s.sections.splice(i,1)[0]);if(a==='down'&&i<s.sections.length-1)s.sections.splice(i+1,0,s.sections.splice(i,1)[0]);if(a==='off'&&s.sections.length>1)s.sections.splice(i,1);
-    if(a==='more')x.items=[...(x.items||[]),clone((SECTIONS[x.kind].blank.items||[{t:'New'}])[(x.items||[]).length%(SECTIONS[x.kind].blank.items||[1]).length])];if(a==='less'){x.items=x.items.slice(0,-1);for(const k in x.at)if(k.startsWith(`items.${x.items.length}.`))delete x.at[k]}
+    if(a==='more'){const L=SECTIONS[isPaper(x)&&x.kind==='opening'?'paper':x.kind].blank.items||[{t:'New'}];x.items=[...(x.items||[]),clone(L[(x.items||[]).length%L.length])]};if(a==='less'){x.items=x.items.slice(0,-1);for(const k in x.at)if(k.startsWith(`items.${x.items.length}.`))delete x.at[k]}
     // designs that need pictures or details borrow the blank ones
-    const b=SECTIONS[x.kind].blank;if(a==='design')for(const k in b)if(x[k]===undefined||(Array.isArray(x[k])&&!x[k].length))x[k]=clone(b[k])});
+    const b=isPaper(x)&&x.kind==='opening'?{...SECTIONS.opening.blank,items:SECTIONS.paper.blank.items}:SECTIONS[x.kind].blank;if(a==='design')for(const k in b)if(x[k]===undefined||(Array.isArray(x[k])&&!x[k].length))x[k]=clone(b[k])});
   if(a==='off')say('Section removed. Undo brings it back.');if(['up','down','design','more'].includes(a))settled().then(()=>goTo(id))}
 const settled=async()=>{for(let i=0;i<500&&(running||again);i++)await rest(30);await rest(40)};
 function goTo(id,smooth=true){const s=PG?.document.querySelector(`[data-id="${CSS.escape(id)}"]`);if(!s)return;const A=[...PG.document.querySelectorAll('main>.sec')],top=site.fx.scroll==='stack'?A.slice(0,A.indexOf(s)).reduce((h,x)=>h+x.offsetHeight,0):s.getBoundingClientRect().top+PG.scrollY;PG.scrollTo({top,behavior:smooth&&!CALM?'smooth':'instant'})}

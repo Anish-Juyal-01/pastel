@@ -61,8 +61,9 @@ const COLORS={
   cobalt:['Cobalt','#f3f5ff','#0d1440','#2536d9','#ffffff','#d5dbff','#ff7a50','#240a02'],
   pinstripe:['Pinstripe','#ffffff','#171717','#c81a62','#ffffff','#ffe1ec','#171717','#ffffff'],
   fog:['Fog','#eceef0','#20262b','#40525f','#ffffff','#d5dbe0','#e0b13c','#20262b'],
+  desk:['Desk','#b4bfc3','#16202b','#1e3fae','#ffffff','#fdfdfb','#d6f23a','#16202b'],
   ivory:['Ivory','#fffdf3','#20301f','#1d6b45','#ffffff','#e7f0d0','#f2b33d','#20301f']};
-const COLOR_FAMS={Bright:['mango', 'volt', 'soda', 'tomato', 'lemon', 'bubble', 'sky', 'lime', 'coral', 'orchid', 'aqua', 'papaya'],Soft:['lychee', 'mint', 'peach', 'fig', 'lilac', 'butter', 'blush', 'sage', 'cloud', 'rosewater', 'pistachio', 'seafoam'],Dark:['storm', 'reef', 'beet', 'ember', 'night', 'pine', 'cinema', 'neon', 'ocean', 'plum', 'moss', 'cocoa'],Earthy:['clay', 'paddy', 'terracotta', 'olive', 'desert', 'rust', 'wheat', 'forest', 'stone', 'spice', 'cedar', 'honey'],Clean:['ink', 'paper', 'chalk', 'news', 'steel', 'noir', 'swiss', 'blueprint', 'cobalt', 'pinstripe', 'fog', 'ivory']};
+const COLOR_FAMS={Bright:['mango', 'volt', 'soda', 'tomato', 'lemon', 'bubble', 'sky', 'lime', 'coral', 'orchid', 'aqua', 'papaya'],Soft:['lychee', 'mint', 'peach', 'fig', 'lilac', 'butter', 'blush', 'sage', 'cloud', 'rosewater', 'pistachio', 'seafoam'],Dark:['storm', 'reef', 'beet', 'ember', 'night', 'pine', 'cinema', 'neon', 'ocean', 'plum', 'moss', 'cocoa'],Earthy:['clay', 'paddy', 'terracotta', 'olive', 'desert', 'rust', 'wheat', 'forest', 'stone', 'spice', 'cedar', 'honey'],Clean:['ink', 'paper', 'chalk', 'news', 'steel', 'noir', 'swiss', 'blueprint', 'cobalt', 'pinstripe', 'fog', 'ivory', 'desk']};
 const ROLES=['bg','ink','a','on','b','c','con'];
 const setOf=id=>Object.fromEntries(ROLES.map((r,i)=>[r,COLORS[id][i+1]]));
 const HEX=/^#[0-9a-f]{6}$/i;
