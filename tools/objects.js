@@ -185,6 +185,14 @@ mountain:{step:.55,cam:[.3,.26,1.1,.78],src:`
 tree:{cam:[.2,.18,1.,1.02],src:`
  vec3 q=p;vec2 o=vec2(1e3,0.);float pr=.36+.1*smoothstep(0.,.55,p.y);float R=length(p.xz);float d=max(R-pr,abs(p.y-.28)-.26)-.02;d=max(d,-max(R-pr+.06,-(p.y-.46)));o=vec2(d*.9,0.);o=U(o,vec2(box(p-vec3(0,.52,0),vec3(.49,.05,.49),.02)*.0+max(max(R-.5,abs(p.y-.54)-.05),-(R-.4))-.012,0.));o=U(o,vec2(max(R-.41,abs(p.y-.47)-.02),3.));
  o=U(o,vec2(cap(p,vec3(0,.4,0),vec3(.02,1.5,0),.045),3.));o=U(o,vec2(length(p-vec3(0,1.02,0))-.31,2.));o=U(o,vec2(length(p-vec3(0,1.5,0))-.25,1.));o=U(o,vec2(length(p-vec3(0,1.9,0))-.185,2.));o=U(o,vec2(length(p-vec3(.2,1.12,.24))-.06,0.));o=U(o,vec2(length(p-vec3(-.13,1.58,.21))-.05,0.));return o;`},
+// Diwali lamp
+diya:{step:.6,cam:[.3,.3,1.02,.72],src:`
+ float an=atan(p.z,p.x),R=length(p.xz);vec3 q=p;float sp=smoothstep(.35,1.25,q.x)*(1.-smoothstep(.0,.5,abs(q.z)));float rr=.86+.42*sp;
+ float bowl=max(ell(p-vec3(0,.72+.1*sp,0),vec3(rr,.62,.86)),p.y-.72-.1*sp);bowl=max(bowl,-ell(p-vec3(0,.78+.1*sp,0),vec3(rr-.09,.52,.77)));vec2 o=vec2(bowl*.8,0.);
+ o=U(o,vec2(cyl(p-vec3(0,.07,0),.42,.07,.04),2.));o=U(o,vec2((length(vec2(R-.5-.0,p.y-.2))-.035)*.9,2.));
+ for(int i=0;i<12;i++){float a=float(i)*.5236+.26;vec3 k=p-vec3(cos(a)*.8,.52,sin(a)*.78);o=U(o,vec2(length(k)-.062,i%2==0?1.:2.));}
+ o=U(o,vec2(max(ell(p-vec3(0,.78,0),vec3(rr-.1,.5,.76)),p.y-.6),2.));
+ o=U(o,vec2(cap(p,vec3(.2,.6,0),vec3(.98,.86,0),.045),4.));vec3 f=p-vec3(1.02,1.24,.0);f.x+=.08*sin(f.y*4.);float r=.2*smoothstep(-.42,-.12,f.y)*(1.-smoothstep(-.14,.56,f.y))+.004;o=U(o,vec2(max(length(f.xz)-r,abs(f.y+.0)-.56)*.5,1.));return o;`},
 // Christmas
 fir:{step:.6,cam:[.2,.14,1.12,1.16],src:`
  vec2 o=vec2(cyl(p-vec3(0,.17,0),.3+.06*p.y,.17,.04),0.);o=U(o,vec2(cyl(p-vec3(0,.36,0),.09,.12,.02),3.));float an=atan(p.z,p.x),R=length(p.xz);
