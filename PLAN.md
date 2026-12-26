@@ -54,7 +54,7 @@ Built one at a time, each finished before the next. Nothing goes live until it h
 4. **Remix links:** the whole design inside the link, nothing stored.
 5. **Sounds** for buttons and links, off by default.
 6. **New sections:** countdown, map, price calculator, before and after, music player, timeline.
-7. **New designs and seasonal looks.**
+7. **New designs and seasonal looks.** Six designs on a fourth shelf (wedding, birthday, college fest, cafe menu, resume, game) and 21 new objects. Festival looks live in `engine/season.js`: `dress` changes colors, fonts, corners, background and our own objects, and keeps the old look in `site.season.was`; `undress` puts back whatever was not changed since. `seasonPlay` is the opening the visitor plays, drawn on one flat canvas. It plays once a visit, opens by itself after two seconds, and any key or scroll skips it. Test: `node tests/browser.mjs feast 5200 holi,diwali`. New object: write it in `tools/objects.js`, then run `node tools/render.mjs NAME` and again with `size=640 spp=160 out=pics/s pre=s/`, and add it to `PICTURES`.
 8. **Publish to the person's own Vercel account.** The files go straight from their browser to Vercel. Our server only swaps the sign-in code for a key that lasts one hour, and keeps nothing.
 
 ### Switching publishing on (needs the owner's Vercel account)
