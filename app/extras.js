@@ -1,0 +1,25 @@
+'use strict';
+// Google and sharing, sounds, and colors from a photo: what these parts of the list show and do.
+
+/* ---------- Google and sharing ---------- */
+const openPage=()=>pagesOf(site).find(p=>p.id===site.on)||pagesOf(site)[0];
+function googleHTML(){const p=openPage(),first=pagesOf(site)[0].id===p.id,m=metaFor(site,p.id),url=siteURL(site.meta?.url),typed=site.meta?.url||'',about=aboutOf(site,p),icon=site.meta?.icon||'',many=manyPages(site);
+  return`<div class="found" aria-label="In Google"><span class="found-at"><img alt="" class="found-icon"><span>${esc(site.name)}<small>${esc(url?url.replace(/^https?:\/\/|\/$/g,'')+(first?'':'/'+fileOf(site,p.id)):'your address')}</small></span></span><b>${esc(titleOf(site,p,first))}</b><p>${esc(about.length>155?about.slice(0,152).trimEnd()+'…':about)}</p></div>
+  ${many?`<p class="sub">For the page called ${esc(p.name)}</p>`:''}<label class="field"><span>Title</span><input data-write="meta.pages.${p.id}.title" value="${esc(m.title||'')}" maxlength="70" placeholder="${esc(titleOf(site,p,first))}"></label>
+  <label class="field"><span>What it is, in a sentence or two</span><textarea rows="2" data-write="meta.pages.${p.id}.about" maxlength="200" placeholder="${esc(about.slice(0,155))}">${esc(m.about||'')}</textarea></label>
+  <p class="sub">Icon in the browser tab</p><div class="chips">${button('','data-icon=""',!icon,'First letter')}${button('','data-icon="hero"',icon==='hero','Main picture')}${button('','data-icon="own"',isMine(icon||''),'Your own')}</div>
+  <p class="sub">When somebody shares your link</p><div class="link-card"><img alt="Preview of the shared link"></div><div class="chips">${button('','data-card=""',!site.meta?.card,'Made for you')}${button('','data-card="own"',!!site.meta?.card,'Your own picture')}</div>
+  <label class="field"><span>Your site’s address, once you have one</span><input data-write="meta.url" value="${esc(typed)}" maxlength="200" placeholder="my-site.com" inputmode="url" spellcheck="false" autocomplete="off"></label><p class="sub">${typed&&!url?'That doesn’t look like a web address yet.':url?'Good. Shared links can find your picture there.':'WhatsApp, X and others need it to find the picture. You can add it later and download again.'}</p>`}
+let googleN=0;async function drawGoogle(box){const n=++googleN,s=clone(site),load=loadPic(s),put=(q,url)=>{const im=$(q,box);if(n===googleN&&im)im.src=url};put('.found-icon',letterIcon(s,setFor(s)));const i=await drawIcon(s,load).catch(()=>null);if(i)put('.found-icon',i.toDataURL());const c=await drawCard(s,load).catch(()=>null);if(c)put('.link-card img',c.toDataURL('image/jpeg',.8))}
+
+/* ---------- sounds ---------- */
+const soundHTML_=()=>`<div class="opts">${['',...Object.keys(SOUNDS)].map(k=>button('opt',`data-sound="${k}"`,(site.sound||'')===k,`<span class="hum" aria-hidden="true">${k?SOUNDS[k][1].slice(0,3).map(([,a,b,s])=>`<i style="--h:${Math.round(14+Math.min(1,Math.max(a,b)/2200)*34)}px;--w:${Math.round(5+s*40)}px"></i>`).join(''):'<i style="--h:3px;--w:34px"></i>'}</span><b>${k?SOUNDS[k][0]:'Quiet'}</b>`)).join('')}</div><p class="sub">Plays when somebody presses a button or a link.</p>`;
+
+/* ---------- colors from a photo ---------- */
+let photoNow=null;
+async function photoColors(f){try{const b=await createImageBitmap(f),k=Math.min(1,900/Math.max(b.width,b.height)),c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));x.drawImage(b,0,0,c.width,c.height);
+    const s=document.createElement('canvas'),y=s.getContext('2d',{willReadFrequently:true});s.width=s.height=72;y.drawImage(c,0,0,72,72);photoNow={url:c.toDataURL('image/webp',.8),sets:setsFromPixels(y.getImageData(0,0,72,72).data)};wallFam='Photo';wall.open?drawWall():act.wall()}catch(e){console.warn(e);say('That file could not be opened as a picture. Try a JPG or PNG.')}}
+act.photo=()=>askFile('colors','photo');
+
+function extraDo(d){if('sound'in d){change(s=>{if(d.sound)s.sound=d.sound;else delete s.sound},{quiet:true});if(d.sound)blip(SOUNDS[d.sound][1]);return true}
+  if('icon'in d||'card'in d){const k='icon'in d?'icon':'card',v=d[k];if(v==='own')askFile('meta.'+k,'photo');else change(s=>write(s,'meta.'+k,v));return true}return false}

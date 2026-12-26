@@ -1,0 +1,10 @@
+'use strict';
+// Small sounds for buttons and links, made by the browser itself, so there are no sound files.
+// Every sound is a list of tones: [shape, from Hz, to Hz, seconds, loudness, starts after]. The shape "noise" is a short rustle around that pitch
+const SOUNDS={tap:['Soft tap',[['sine',420,180,.07,.3,0]]],pop:['Bubble pop',[['sine',300,950,.08,.28,0]]],click:['Mouse click',[['noise',3200,2400,.018,.5,0],['noise',2100,1700,.022,.35,.055]]],wood:['Wooden knock',[['triangle',340,210,.09,.5,0],['noise',900,600,.03,.25,0]]],
+  glass:['Glass ting',[['sine',1760,1750,.45,.14,0],['sine',3950,3930,.25,.05,0]]],game:['Old game',[['square',660,660,.06,.09,0],['square',990,990,.11,.09,.06]]],paper:['Paper',[['noise',2600,1200,.12,.3,0]]],drop:['Water drop',[['sine',620,1500,.05,.22,0],['sine',900,1900,.07,.14,.07]]],chime:['Two notes',[['sine',784,784,.22,.16,0],['sine',1175,1175,.4,.14,.09]]],toy:['Squeaky toy',[['triangle',820,1500,.07,.2,0],['triangle',1500,900,.09,.2,.07]]]};
+function blip(tones){const W=self;try{const a=W.pastelSound||=new AudioContext;if(a.state==='suspended')a.resume();
+  for(const[shape,from,to,s,loud,at]of tones){const t=a.currentTime+at+.005,g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(loud,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+s);g.connect(a.destination);let o;
+    if(shape==='noise'){const b=a.createBuffer(1,Math.ceil(a.sampleRate*s),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;o=a.createBufferSource();o.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=1.4;f.frequency.setValueAtTime(from,t);f.frequency.linearRampToValueAtTime(to,t+s);o.connect(f).connect(g)}
+    else{o=a.createOscillator();o.type=shape;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+s);o.connect(g)}o.start(t);o.stop(t+s+.02)}}catch{}}
+const soundJS=site=>Object.hasOwn(SOUNDS,site.sound||'')?`{${blip}\ndocument.addEventListener('click',e=>{if(e.target.closest('a,button,summary'))blip(${JSON.stringify(SOUNDS[site.sound][1])})},true)}\n`:'';

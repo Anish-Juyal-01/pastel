@@ -38,11 +38,12 @@ function openSite(text){let j;try{j=JSON.parse(text)}catch{throw Error('That fil
       if(Array.isArray(s.add)){const A=s.add.slice(0,60).filter(x=>x&&typeof x==='object'&&known(ADDS,x.kind)).map(x=>{let id=/^[\w]{1,20}$/.test(x.id)&&!seen.has(x.id)?x.id:newId();seen.add(id);const v=x.kind==='pic'?pic(x.pic):x.kind==='shape'?known(SHAPES,x.shape):x.kind==='video'?typeof x.video==='string'&&LINK.test(x.video)?x.video:'':str(x[x.kind]);
         return{id,kind:x.kind,[x.kind]:v,...(x.kind==='button'?{link:str(x.link)}:x.kind==='shape'?{color:'accent'}:x.kind==='video'&&typeof x.thumb==='string'&&THUMB.test(x.thumb)?{thumb:x.thumb}:{}),x:50,y:50,z:1,r:0,...spot(x,0,100),...look(x)}}).filter(x=>x[x.kind]);if(A.length)o.add=A}
       return o};
+  const metaIn=()=>{const m=j.meta;if(!m||typeof m!=='object')return{};const o=tidy({url:siteURL(str(m.url,200)),icon:m.icon==='hero'?'hero':pic(m.icon),card:pic(m.card)}),P=Object.entries(m.pages&&typeof m.pages==='object'?m.pages:{}).slice(0,MOST_PAGES).filter(([k,v])=>/^\w{1,20}$/.test(k)&&v&&typeof v==='object').map(([k,v])=>[k,tidy({title:str(v.title,70),about:str(v.about,200)})]).filter(e=>Object.keys(e[1]).length);if(P.length)o.pages=Object.fromEntries(P);return Object.keys(o).length?{meta:o}:{}};
   // The open page's sections sit in j.sections. Every other page has to bring its own
   const pagesIn=()=>{const sections=tidyAll(j.sections);if(!sections.length)throw Error('That file is not a Pastel site. Look for pastel.json in your download.');if(!Array.isArray(j.pages))return{sections};const ids=new Set(),L=[];let on='';
     for(const p of j.pages.slice(0,MOST_PAGES)){if(!p||typeof p!=='object'||!/^\w{1,20}$/.test(p.id)||ids.has(p.id))continue;const now=!on&&p.id===j.on,own=now?null:Array.isArray(p.sections)?tidyAll(p.sections):[];if(!now&&!own.length)continue;ids.add(p.id);if(now)on=p.id;L.push({id:p.id,name:str(p.name,40)||'Page',...(p.hide===true?{hide:true}:{}),...(now?{}:{sections:own})})}
     return on?{pages:L,on,sections}:{sections}};
   return{v:1,kind:base.kind,name:str(j.name,60)||base.name,colors:set,type:Object.hasOwn(TYPES,j.type)?j.type:base.type,corners:Object.hasOwn(CORNERS,j.corners)?j.corners:base.corners,
     // edges, lines and counters used to be kept under scrolling, so an effect goes where it belongs now
-    fx:Object.fromEntries(GROUPS.map(g=>[g,[j.fx?.[g],...Object.values(j.fx||{})].find(v=>typeof v==='string'&&Object.hasOwn(FX,v)&&FX[v].g===g)||''])),own,
+    fx:Object.fromEntries(GROUPS.map(g=>[g,[j.fx?.[g],...Object.values(j.fx||{})].find(v=>typeof v==='string'&&Object.hasOwn(FX,v)&&FX[v].g===g)||''])),own,...metaIn(),...(known(SOUNDS,j.sound)?{sound:j.sound}:{}),
     ...pagesIn()}}

@@ -8,7 +8,7 @@ let homeY=0;act.home=()=>{stopEdit();history.pushState(null,'',location.pathname
 function leave(){if(view==='home')return;hold(null);const from=stage.getBoundingClientRect();glide(()=>{show('home');size='wide';scrollTo({top:0,behavior:'instant'})},from);
   // Pastel goes back to its own colors. The visitor's site waits behind "Keep going", unless this browser could not save it
   if(!warned){setSite(clone(first),true);sync()}home()}
-addEventListener('popstate',()=>{setOnly(location.hash==='#all-effects');if(location.hash==='#build'){if(view==='home'){const s=kept();if(s)setSite(s);enter()}}else if(view!=='home')leave()});
+addEventListener('popstate',()=>{setOnly(location.hash==='#all-effects');if(location.hash.startsWith('#remix='))return;if(location.hash==='#build'){if(view==='home'){const s=kept();if(s)setSite(s);enter()}}else if(view!=='home')leave()});
 act.undo=()=>undo();act.redo=()=>undo(false);
 act.visit=()=>{stopEdit();hold(null);mark(null);glide(()=>{mode='visit';document.body.dataset.mode='visit';$('.back').hidden=false});PG.document.documentElement.classList.add('trying');PG.scrollTo({top:0,behavior:'instant'});const o=site.fx.opening;if(o)PG.GR.use('opening',o);PG.focus()};
 act.edit=()=>{glide(()=>{mode='edit';document.body.dataset.mode='edit';$('.back').hidden=true});PG.document.documentElement.classList.remove('trying');stopFilms()};
@@ -21,7 +21,7 @@ act.scratch=()=>{const s=kept();$('#scratch .todo').textContent=s?`This takes th
 $('#scratch form').addEventListener('submit',e=>{e.preventDefault();const outline=e.submitter?.value==='outline';act.noScratch();stopDemo();setSite(scratchSite($('#scratch input').value.replace(/\s+/g,' ').trim(),outline));openNow=outline?'sections':'add';enter()});$('#scratch').addEventListener('click',e=>{if(e.target===$('#scratch'))act.noScratch()});
 let busy=false;act.download=async()=>{if(busy)return;busy=true;stopEdit();await settled();const b=$('.get'),t=$('.get span');b.style.setProperty('--p',.04);t.textContent='Packing…';try{const{blob,fontsInside}=await packSite(clone(site),p=>b.style.setProperty('--p',p));giveFile(blob,slug(site.name)+'-website.zip');
     const L=blanks(site);$('#done .todo').innerHTML=(L.length?`<p><b>Before you share it,</b> replace ${esc(L.join(', ').replace(/, ([^,]*)$/,' and $1'))}.</p>`:'')+(fontsInside?'':'<p>The fonts could not be packed this time, so your site will load them from Google.</p>');$('#done').showModal()}
-  catch(x){console.error(x);say('The download did not work. Check your connection and try again.')}finally{busy=false;t.textContent='Download';b.style.setProperty('--p',0)}};
+  catch(x){console.error(x);say('The download did not work. Check your connection and try again.')}finally{busy=false;t.textContent='Finish';b.style.setProperty('--p',0)}};
 let look=null; // the site on the front page
 // The page in the mirror rests while it is out of sight
 let resting=false;function restTop(on){if(on===resting||!PG||!shown)return;resting=on;on?PG.GR.stopAll():PG.GR.start(shown.fx,['opening'],true)}

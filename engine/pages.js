@@ -25,5 +25,5 @@ function turnTo(s,id){const L=listPages(s),to=L.find(p=>p.id===id);if(!to||id===
 function addPage(s,kind){const L=listPages(s),[,name,kinds]=PAGES[kind],id=newId(),foot=s.sections.find(x=>x.kind==='footer');let n=name;for(let k=2;L.some(p=>p.name===n);k++)n=name+' '+k;
   const sections=kinds.map(k=>({...structuredClone(k==='footer'&&foot?foot:k==='opening'?{kind:k,design:SECTIONS.opening.designs.findIndex(d=>d[0]==='Just a title'),title:name,text:PAGE_SAYS[kind]}:{kind:k,design:0,...SECTIONS[k].blank}),id:newId()}));
   for(const x of sections)for(const a of x.add||[])a.id=newId();L.push({id,name:n,sections});turnTo(s,id);return id}
-function dropPage(s,id){if(!manyPages(s))return;if(s.on===id)turnTo(s,s.pages.find(p=>p.id!==id).id);s.pages=s.pages.filter(p=>p.id!==id)}
+function dropPage(s,id){if(!manyPages(s))return;if(s.on===id)turnTo(s,s.pages.find(p=>p.id!==id).id);s.pages=s.pages.filter(p=>p.id!==id);if(s.meta?.pages)delete s.meta.pages[id]}
 function movePage(s,id,by){const i=s.pages.findIndex(p=>p.id===id),j=i+by;if(i<0||j<0||j>=s.pages.length)return;s.pages.splice(j,0,s.pages.splice(i,1)[0])}

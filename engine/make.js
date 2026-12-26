@@ -7,8 +7,6 @@ const fxJS=ids=>'{'+ids.map(id=>`${id}:{${[FX[id].calm&&'calm:1',fxRun(FX[id])].
 // The builder's page asks for effects one at a time, when they are chosen
 function fxSource(id){const f=Object.hasOwn(FX,id)&&FX[id];return f?`{${[f.calm&&'calm:1',f.once&&'once:1',`css:${JSON.stringify(fxCSS(id).replace(/(?<!hover):hover/g,':is(:hover,.hov)'))}`,fxRun(f)].filter(Boolean).join(',')}}`:''}
 const chosen=site=>GROUPS.map(g=>site.fx[g]).filter(id=>FX[id]);
-// What search results and shared links say comes from the page itself, so it is never left over from the starting design
-const words=site=>esc(site.sections.flatMap(s=>[s,...(s.add||[])]).find(s=>s.text)?.text||site.name);
 const setFor=site=>typeof site.colors==='string'?setOf(site.colors):site.colors;
 // Every picture the page needs, as [value, size]
 function picsOf(site){const out=new Map(),add=(v,size='')=>{if(v&&out.get(v)!=='')out.set(v,size)};pen(site,{});bodyHTML(site,{src:(v,size)=>{add(v,size);return''}});return[...out]}
@@ -19,19 +17,14 @@ function previewHTML(site,src){return`<!doctype html><html lang="en" style="${es
 <script>${pastel}\nwindow.fetchFx=id=>{const s=parent.fxSource(id);return s&&(0,eval)('('+s+')')};window.GR=pastel({},{},true);window.ownMoves=${ownMoves};ownMoves();window.ownVideos=${ownVideos};ownVideos(true);frameElement?.dispatchEvent(new Event('ready'));</script></body></html>`}
 
 // The finished page
-function siteFiles(site,{fonts,src}){const ids=chosen(site),set=setFor(site),picks=Object.fromEntries(GROUPS.filter(g=>FX[site.fx[g]]).map(g=>[g,site.fx[g]]));
+function siteFiles(site,{fonts,src,extras}){const ids=chosen(site),picks=Object.fromEntries(GROUPS.filter(g=>FX[site.fx[g]]).map(g=>[g,site.fx[g]]));
   // The entrance only plays on the first page, or it would hold people up at every click
   const page=(site,p,first)=>`<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${first?esc(site.name)+(site.sections[0]?.title?': '+esc(site.sections[0].title.replace(/\.$/,'')):''):esc(p.name)+': '+esc(site.name)}</title>
-<meta name="description" content="${words(site)}">
-<meta property="og:title" content="${esc(site.name)}">
-<meta property="og:description" content="${words(site)}">
-<meta name="theme-color" content="${set.bg}">
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${set.a}"/><text x="16" y="23" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="${set.on}">${esc((site.name||'G').trim()[0].toUpperCase())}</text></svg>`)}">
+${metaHTML(site,p,first,extras)}
 <link rel="stylesheet" href="style.css">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='${ids.filter(i=>first||FX[i].g!=='opening').map(i=>`fx-${i} g-${FX[i].g}`).join(' ')}'</script>
 </head>
@@ -42,4 +35,4 @@ ${bodyHTML(site,{src})}
 </html>
 `;
   return{...Object.fromEntries(pagesOf(site).map((p,i)=>[fileOf(site,p.id),page(viewOf(site,p.id),p,!i)])),'style.css':`${fonts||`@import url('${fontsURL(site.type)}');`}\n:root{${varsCSS(site)}}\n${SITE_CSS}\n${hasFilm(site)?FILM_CSS+'\n':''}${ids.map(fxCSS).join('\n')}\n${moveCSS(movesOf(site))}\n`,
-  'script.js':`// Made with Pastel. Only the effects this site uses are in here.\n${pastel}\npastel(${fxJS(ids)},${picks.opening&&manyPages(site)?`document.currentScript.dataset.inner===undefined?${JSON.stringify(picks)}:${JSON.stringify({...picks,opening:undefined})}`:JSON.stringify(picks)});\n${movesOf(site).length?`(${ownMoves})();\n`:''}${hasFilm(site)?`(${ownVideos})();\n`:''}`}}
+  'script.js':`// Made with Pastel. Only the effects this site uses are in here.\n${pastel}\npastel(${fxJS(ids)},${picks.opening&&manyPages(site)?`document.currentScript.dataset.inner===undefined?${JSON.stringify(picks)}:${JSON.stringify({...picks,opening:undefined})}`:JSON.stringify(picks)});\n${movesOf(site).length?`(${ownMoves})();\n`:''}${hasFilm(site)?`(${ownVideos})();\n`:''}${soundJS(site)}`}}
