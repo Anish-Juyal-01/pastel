@@ -3,7 +3,7 @@
 // An id that starts with s has sound, one that starts with m is silent. The files live in the browser's database, never inside the site itself
 const CLIP=/^clip:[sm]\w{1,20}\.(mp4|webm|gif)$/,LINK=/^(yt:[\w-]{11}|vm:\d{5,12}(\/[0-9a-f]{6,16})?)(\/tall)?$/,THUMB=/^https:\/\/i\.vimeocdn\.com\/[\w./%?=&-]+$/;
 const KINDS={mp4:'video/mp4',webm:'video/webm',gif:'image/gif'},isClip=v=>CLIP.test(v),isMine=v=>/^(own|clip):/.test(v);
-const clipsIn=site=>[...new Set(JSON.stringify(site.sections).match(/clip:[sm]\w{1,20}\.(mp4|webm|gif)/g)||[])];
+const clipsIn=site=>[...new Set(JSON.stringify([site.sections,site.pages]).match(/clip:[sm]\w{1,20}\.(mp4|webm|gif)/g)||[])];
 
 /* ---------- where uploaded files are kept ---------- */
 const clips={},clipURLs={};
@@ -42,4 +42,4 @@ function ownVideos(edit){const root=document.documentElement,calm=matchMedia('(p
       if(location.protocol==='file:'){open(yt?'https://www.youtube.com/watch?v='+id:'https://vimeo.com/'+id+(key?'/'+key:''));return}
       const f=document.createElement('iframe');f.src=yt?`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`:`https://player.vimeo.com/video/${id}?autoplay=1&dnt=1${key?'&h='+key:''}`;f.title='Video';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.append(f);f.focus()}
     else if(c){const v=c.querySelector('video');if(v.controls)return;v.stopped=!v.paused;v.paused?v.play().catch(()=>{}):v.pause()}})}
-const hasFilm=site=>clipsIn(site).length>0||site.sections.some(s=>s.add?.some(x=>x.kind==='video'));
+const hasFilm=site=>clipsIn(site).length>0||wholeOf(site).sections.some(s=>s.add?.some(x=>x.kind==='video'));

@@ -31,7 +31,7 @@ const MOVES={
 // Things people added keep their place on an outer box, so there the inside moves
 const moveCSS=ids=>ids.length?`@media(prefers-reduced-motion:no-preference){${ids.map(id=>{const[,when,how,frames]=MOVES[id],at=s=>`.ad[data-move=${id}]${s}>*,[data-move=${id}]${s}:not(.ad)`;
   return`@keyframes mv-${id}{${frames}}`+(when==='once'?`.moves :is(${at(':not(.seen,.done)')}){opacity:0}`:'')+`:is(${at({once:'.seen',loop:'',point:'.go'}[when])}){animation:mv-${id} ${how}${when==='once'?' backwards':''}}`}).join('\n')}}`:'';
-const movesOf=site=>[...new Set(site.sections.flatMap(s=>[...Object.values(s.at||{}),...(s.add||[])]).map(o=>o.move))].filter(m=>Object.hasOwn(MOVES,m||''));
+const movesOf=site=>[...new Set(wholeOf(site).sections.flatMap(s=>[...Object.values(s.at||{}),...(s.add||[])]).map(o=>o.move))].filter(m=>Object.hasOwn(MOVES,m||''));
 // Runs on the page itself. quiet: the page was only rebuilt, so what is already in view does not arrive again
 function ownMoves(quiet){const root=document.documentElement,all=[...document.querySelectorAll('[data-move]')];if(!all.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.classList.add('moves');
   const near=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){near.unobserve(e.target);e.target.classList.add('seen')}});

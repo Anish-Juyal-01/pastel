@@ -19,25 +19,27 @@ function previewHTML(site,src){return`<!doctype html><html lang="en" style="${es
 <script>${pastel}\nwindow.fetchFx=id=>{const s=parent.fxSource(id);return s&&(0,eval)('('+s+')')};window.GR=pastel({},{},true);window.ownMoves=${ownMoves};ownMoves();window.ownVideos=${ownVideos};ownVideos(true);frameElement?.dispatchEvent(new Event('ready'));</script></body></html>`}
 
 // The finished page
-function siteFiles(site,{fonts,src}){const ids=chosen(site),cls=ids.map(i=>`fx-${i} g-${FX[i].g}`).join(' '),set=setFor(site),picks=Object.fromEntries(GROUPS.filter(g=>FX[site.fx[g]]).map(g=>[g,site.fx[g]]));
-  return{'index.html':`<!doctype html>
+function siteFiles(site,{fonts,src}){const ids=chosen(site),set=setFor(site),picks=Object.fromEntries(GROUPS.filter(g=>FX[site.fx[g]]).map(g=>[g,site.fx[g]]));
+  // The entrance only plays on the first page, or it would hold people up at every click
+  const page=(site,p,first)=>`<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(site.name)}${site.sections[0]?.title?': '+esc(site.sections[0].title.replace(/\.$/,'')):''}</title>
+<title>${first?esc(site.name)+(site.sections[0]?.title?': '+esc(site.sections[0].title.replace(/\.$/,'')):''):esc(p.name)+': '+esc(site.name)}</title>
 <meta name="description" content="${words(site)}">
 <meta property="og:title" content="${esc(site.name)}">
 <meta property="og:description" content="${words(site)}">
 <meta name="theme-color" content="${set.bg}">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${set.a}"/><text x="16" y="23" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="${set.on}">${esc((site.name||'G').trim()[0].toUpperCase())}</text></svg>`)}">
 <link rel="stylesheet" href="style.css">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='${cls}'</script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='${ids.filter(i=>first||FX[i].g!=='opening').map(i=>`fx-${i} g-${FX[i].g}`).join(' ')}'</script>
 </head>
 <body>
 ${bodyHTML(site,{src})}
-<script src="script.js" onerror="document.documentElement.className=''"></script>
+<script src="script.js"${first?'':' data-inner'} onerror="document.documentElement.className=''"></script>
 </body>
 </html>
-`,'style.css':`${fonts||`@import url('${fontsURL(site.type)}');`}\n:root{${varsCSS(site)}}\n${SITE_CSS}\n${hasFilm(site)?FILM_CSS+'\n':''}${ids.map(fxCSS).join('\n')}\n${moveCSS(movesOf(site))}\n`,
-  'script.js':`// Made with Pastel. Only the effects this site uses are in here.\n${pastel}\npastel(${fxJS(ids)},${JSON.stringify(picks)});\n${movesOf(site).length?`(${ownMoves})();\n`:''}${hasFilm(site)?`(${ownVideos})();\n`:''}`}}
+`;
+  return{...Object.fromEntries(pagesOf(site).map((p,i)=>[fileOf(site,p.id),page(viewOf(site,p.id),p,!i)])),'style.css':`${fonts||`@import url('${fontsURL(site.type)}');`}\n:root{${varsCSS(site)}}\n${SITE_CSS}\n${hasFilm(site)?FILM_CSS+'\n':''}${ids.map(fxCSS).join('\n')}\n${moveCSS(movesOf(site))}\n`,
+  'script.js':`// Made with Pastel. Only the effects this site uses are in here.\n${pastel}\npastel(${fxJS(ids)},${picks.opening&&manyPages(site)?`document.currentScript.dataset.inner===undefined?${JSON.stringify(picks)}:${JSON.stringify({...picks,opening:undefined})}`:JSON.stringify(picks)});\n${movesOf(site).length?`(${ownMoves})();\n`:''}${hasFilm(site)?`(${ownVideos})();\n`:''}`}}

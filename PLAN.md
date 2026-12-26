@@ -44,6 +44,21 @@ The page is the tool. Your real website sits on the right, one plain list on the
 
 Pastel's own room takes on the colors of the site you are making.
 
+## Version 2, asked for on 26 December 2026
+
+Built one at a time, each finished before the next. Nothing goes live until it has been shown.
+
+1. **More than one page** (`engine/pages.js`, `app/pages.js`). The open page is always `site.sections`, the others wait in `site.pages`, `site.on` says which one is open. Links to pages are `page:<id>`. With two or more pages the menu shows pages. 12 at most.
+2. **Google and sharing settings:** title, description, icon and link picture.
+3. **Colors from a photo.**
+4. **Remix links:** the whole design inside the link, nothing stored.
+5. **Sounds** for buttons and links, off by default.
+6. **New sections:** countdown, map, price calculator, before and after, music player, timeline.
+7. **New designs and seasonal looks.**
+8. **Publish to the person's own Vercel account.** The files go straight from their browser to Vercel. Our server only swaps the sign-in code for a key that lasts one hour, and keeps nothing.
+
+Not in it: accounts, a shop with payments, forms that collect messages.
+
 ## What you can choose
 
 60 color sets in five kinds (Bright, Soft, Dark, Earthy, Clean), or your own mix. "All 60 colors" and "Choose with the whole screen" open the color wall (`app/wall.js`): every set is a strip that opens on a small page, a press floods the screen with it, and "Mix my own" is one big field of color with a light, colorful or dark page. 11 type pairings, 4 corner styles, and 1001 effects. Each part opens on its Originals (the 101 hand-made ones) and has families and a search box:
