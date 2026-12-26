@@ -11,7 +11,7 @@ Open https://vercel.com/dashboard/integrations/console and press **Create**. Cop
 | Support Contact Email | **Everybody can see this one.** Use an address you don't mind showing |
 | Short Description | Design a website by choosing, then publish it to your own Vercel account. |
 | Logo | `listing/logo.png` |
-| Category | The closest one to building websites |
+| Category | DevTools |
 | Website | https://pastel-anish.vercel.app |
 | Documentation URL | https://pastel-anish.vercel.app/help.html |
 | Support URL | https://pastel-anish.vercel.app/help.html |
