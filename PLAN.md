@@ -51,7 +51,7 @@ Built one at a time, each finished before the next. Nothing goes live until it h
 1. **More than one page** (`engine/pages.js`, `app/pages.js`). The open page is always `site.sections`, the others wait in `site.pages`, `site.on` says which one is open. Links to pages are `page:<id>`. With two or more pages the menu shows pages. 12 at most.
 2. **Google and sharing settings:** title, description, icon and link picture.
 3. **Colors from a photo.**
-4. **Remix links:** the whole design inside the link, nothing stored.
+4. **Remix links:** the whole design inside the link, nothing stored. It has its own button beside Finish. While publishing is off, Finish downloads right away.
 5. **Sounds** for buttons and links, off by default.
 6. **New sections:** countdown, map, price calculator, before and after, music player, timeline.
 7. **Paper** (`engine/paper.js`): an opening, a section and a contact note that look like sheets on a desk. Every item can have a line to mark (`key`), how it is marked (`mark`) and a margin note (`note`). `ownInk` draws them in turn when they scroll into view. Nothing is hidden without the script or with motion off. Under 1040 pixels the notes sit below each item.
@@ -62,7 +62,7 @@ Built one at a time, each finished before the next. Nothing goes live until it h
 
 The button stays hidden until these are done.
 
-1. On vercel.com, open Integrations, then Integrations Console, then Create. It asks for a name, a short address name (the slug), a logo, a contact and support email, and links to terms and a privacy page.
+1. On vercel.com, open Integrations, then Integrations Console, then Create. It asks for a name, a short address name (the slug), a logo, a contact and support email, and links to terms and a privacy page. Those are ready: `app/logo.png`, `https://pastel-anish.vercel.app/terms.html` and `https://pastel-anish.vercel.app/privacy.html`. If Pastel starts keeping or sending anything new, change `privacy.html` first.
 2. Redirect URL: `https://pastel-anish.vercel.app/connected.html`
 3. Permissions: Deployments read and write, Projects read and write. Nothing else.
 4. In the Pastel project's settings, add three environment variables: `PUBLISH_SLUG`, `PUBLISH_ID` (client id), `PUBLISH_SECRET` (client secret). Mark the secret as sensitive.
