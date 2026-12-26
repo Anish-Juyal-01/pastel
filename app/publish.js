@@ -1,10 +1,11 @@
 'use strict';
 // Puts the site online in the person's own Vercel account. The files go from this browser straight to Vercel.
 const VERCEL='https://api.vercel.com',LIVE='pastel-live';let door=null,going=false; // door: where to sign in, once our server says that publishing is set up
-const liveOnes=()=>{try{const j=JSON.parse(localStorage.getItem(LIVE));return j&&typeof j==='object'?j:{}}catch{return{}}},pubSay=(t,p)=>{$('#publish .pub-say').textContent=t;$('#publish .pub-bar').style.setProperty('--p',p||0)};
+const liveOnes=()=>{try{const j=JSON.parse(localStorage.getItem(LIVE));return j&&typeof j==='object'?j:{}}catch{return{}}},pubSay=(t,p)=>{$('#publish .pub-say').textContent=t;$('#publish .at-going').style.setProperty('--p',p||0)};
 async function pubSetup(){try{const j=await(await fetch('/api/publish')).json();if(j.slug&&j.home===location.origin){door=j.slug;$('#finish [data-do=publish]').hidden=false}}catch{}}
 if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&location.protocol==='https:')pubSetup();
 act.publish=()=>{act.noFinish();const box=$('#publish'),L=blanks(site);$('input',box).value=site.meta?.home||slug(site.name);$('.todo',box).hidden=!L.length;$('.todo',box).textContent=L.length?`Before you share it, replace ${L.join(', ').replace(/, ([^,]*)$/,' and $1')}.`:'';pubShow('ask');box.showModal()};
+for(const e of $$('.pub-peek'))e.innerHTML=newPeek();
 act.noPublish=()=>{$('#publish').close()};
 const pubShow=s=>{const box=$('#publish');box.dataset.at=s;$('[data-do=goPublish]',box).textContent='Put it online';delete box.dataset.over;$('.pub-wrong',box).textContent=''};
 // The window has to open while the press is still fresh, or browsers block it. It waits empty until we know whether it is needed
