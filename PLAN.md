@@ -62,13 +62,11 @@ Built one at a time, each finished before the next. Nothing goes live until it h
 
 The button stays hidden until these are done.
 
-1. On vercel.com, open Integrations, then Integrations Console, then Create. It asks for a name, a short address name (the slug), a logo, a contact and support email, and links to terms and a privacy page. Those are ready: `app/logo.png`, `https://pastel-anish.vercel.app/terms.html` and `https://pastel-anish.vercel.app/privacy.html`. If Pastel starts keeping or sending anything new, change `privacy.html` first.
-2. Redirect URL: `https://pastel-anish.vercel.app/connected.html`
-3. Permissions: Deployments read and write, Projects read and write. Nothing else.
-4. In the Pastel project's settings, add three environment variables: `PUBLISH_SLUG`, `PUBLISH_ID` (client id), `PUBLISH_SECRET` (client secret). Mark the secret as sensitive.
-5. Deploy again.
+1. Fill in Vercel's form. Every answer, the logo and the pictures are in `listing/`, start with `listing/FORM.md`.
+2. Add `PUBLISH_SLUG`, `PUBLISH_ID` and `PUBLISH_SECRET` (sensitive) to the Pastel project's environment variables.
+3. Deploy again.
 
-If the site ever moves to another address, change `HOME` in `api/publish.mjs` and the redirect URL.
+If Pastel starts keeping or sending anything new, change `privacy.html` first. If the site ever moves to another address, change `HOME` in `api/publish.mjs` and the redirect URL.
 
 Not in it: accounts, a shop with payments, forms that collect messages.
 
