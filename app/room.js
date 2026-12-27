@@ -29,7 +29,7 @@ void main(){vec2 p=vec2(v.x,1.-v.y)*fit.xy+fit.zw;
  float s=at(p,0.,3.);vec2 q=(p-vec2(.5,.56))*vec2(1.25,1);float turn=.5+.5*sin(atan(q.y,q.x)*3.);float here=lamp*(.88+.12*turn)+ring*.9;c*=1.-s*(1.-here);
  // the screen lights what is around it in its own color, and the rest of the room steps back
  vec2 o2=max(max(rim.xy-p,p-rim.zw),0.)*vec2(asp,1);float near=length(o2);c+=c*g*focus*1.5*exp(-near*13.)+g*focus*.035*exp(-near*6.);c*=1.-focus*.42*smoothstep(.04,.62,near);c+=(a*.5+.2)*ring*.3;c*=mix(.5,1.,smoothstep(0.,.9,lamp));
- // Christmas: the bulbs wear the site's colors. Their twinkle and the snow are in xmas.js, where they cost next to nothing
+ // Christmas: the bulbs wear the site's colors. Their twinkle is in xmas.js, where it costs next to nothing
  if(xmas.x>0.&&near<.13&&near>0.){vec3 G1=vec3(1,.62,.2);for(int i=0;i<32;i++){if(float(i)>=xmas.x)break;vec2 d=(p-bulb[i])*vec2(asp,1)/xmas.y;float l=dot(d,d);if(l>30.)continue;int k=i%3;vec3 t=k==0?a/max(max(a.r,a.g),max(a.b,.02)):k==1?G1:cc/max(max(cc.r,cc.g),max(cc.b,.02));t=mix(t,vec3(1),.06);float tw=.5*lamp;
   c+=t*tw*.3*exp(-l*.16);c=mix(c,t*(.16+.8*tw)+vec3(.5*tw)*exp(-dot(d+vec2(.3,.35),d+vec2(.3,.35))*7.),smoothstep(1.25,.9,l));}}
  c=mix(c,cc*(.55+.45*lamp),.45*smoothstep(.3,.02,v.y<.5?1.:1.-v.y));

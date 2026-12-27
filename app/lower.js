@@ -86,7 +86,7 @@ drawEffects();drawEffects();
 
 /* ---------- a lighter Pastel for a computer that is busy ---------- */
 // Counts frames for a second now and then. Two bad seconds in a row, and everything that is only decoration stops, and the pages shown inside draw less often and less sharp. Downloaded sites are not touched
-let slowRuns=0;function goLight(){slowNow||=1;ROOT.classList.add('light');for(const w of[PG,demoW])if(w){w.slow=slowNow;w.dispatchEvent(new Event('resize'))}for(const f of flies){clearTimeout(f.wait);f.run?.cancel()}}
+let slowRuns=0;function goLight(){slowNow||=1;ROOT.classList.add('light');for(const w of[PG,demoW])if(w){w.slow=slowNow;w.dispatchEvent(new Event('resize'))}}
 function watchSpeed(){if(ROOT.classList.contains('light'))return;if(document.hidden||performance.now()<9000){setTimeout(watchSpeed,3000);return}
   const T=[];let was=0;requestAnimationFrame(function f(t){if(was)T.push(t-was);was=t;if(T.length<4||t-T.t0<1000){T.t0??=t;requestAnimationFrame(f);return}T.sort((a,b)=>a-b);
     // the middle frame: one long stop does not count, being slow all the time does

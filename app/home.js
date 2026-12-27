@@ -27,7 +27,7 @@ let look=null; // the site on the front page
 // The page in the mirror rests while it is out of sight
 let resting=false;function restTop(on){if(on===resting||!PG||!shown)return;resting=on;on?PG.GR.stopAll():PG.GR.start(shown.fx,['opening'],true)}
 function scrolled(){if(view!=='home'||!look)return;const top=!only&&scrollY<innerHeight*.99;restTop(!top);if(room&&room.visible!==top){room.visible=top;room.wake()}}
-// Snow, lights and the site in the mirror hold still while the page scrolls, so the graphics chip has only the scroll to do
+// Lights and the site in the mirror hold still while the page scrolls, so the graphics chip has only the scroll to do
 let hushT=0;function hush(){if(view!=='home')return;if(!hushT){$('.scene').classList.add('hush');if(PG)PG.hush=true}clearTimeout(hushT);hushT=setTimeout(()=>{hushT=0;$('.scene').classList.remove('hush');if(PG)PG.hush=false},200)}
 addEventListener('scroll',()=>{hush();scrolled()},{passive:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b){e.preventDefault();act[b.dataset.do]?.()}const z=e.target.closest('[data-size]');if(z){size=z.dataset.size;$$('[data-size]').forEach(x=>x.setAttribute('aria-pressed',x===z));glide(()=>{})}});
