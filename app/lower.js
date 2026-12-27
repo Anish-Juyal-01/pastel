@@ -28,11 +28,11 @@ const dots=()=>{const p=$('.posters'),i=Math.round(p.scrollLeft/Math.max(1,p.cli
 let artSet=null;async function paintArt(sec){const s=artSet;if(!s||!sec.near)return;await Promise.all($$('img[data-art]',sec).map(async im=>{const[n,t]=im.dataset.art.split('/'),{url}=await paint(n,s,+t||0,/^pack/.test(n)?'':'s');if(s===artSet&&im.dataset.art===n+(t?'/'+t:''))im.src=url}))}
 const ART=['.yours','.faq','.h-foot'].map(q=>{const e=$(q);closeBy(e,on=>{if(on&&!e.near){e.near=true;paintArt(e).catch(console.error)}},'1400px');return e});
 // Called every time the site's colors change
-function wearLower(s){artSet=wallSet=setFor(s);clearTimeout(wearLater);// hidden while a site is being edited, and painted when the front page comes back
-  if(view==='home')wearLater=setTimeout(whenStill,CALM?0:1300,()=>{if(view!=='home')return;owed=scrollY<20;if(!owed)wearNow()});$$('.tag b').forEach(b=>b.textContent=s.name);}
+function wearLower(s){artSet=wallSet=setFor(s);clearTimeout(wearLater);ROOT.classList.toggle('dyeing',view==='home'&&scrollY<20);// hidden while a site is being edited, and painted when the front page comes back
+  if(view==='home')wearLater=setTimeout(whenStill,CALM?0:1300,()=>{ROOT.classList.remove('dyeing');if(view!=='home')return;owed=scrollY<20;if(!owed)wearNow()});$$('.tag b').forEach(b=>b.textContent=s.name);}
 // While somebody only watches the mirror, what lies below keeps its old colors. The first scroll brings it up to date
 let owed=false;function wearNow(){owed=false;paintWall().catch(console.error);whenStill(()=>{if(view!=='home')return;ART.forEach(e=>paintArt(e).catch(console.error));if(primed)buildDemo().catch(console.error)})}
-addEventListener('scroll',()=>{if(owed&&scrollY>=20)wearNow()},{passive:true});
+addEventListener('scroll',()=>{if(scrollY>=20)ROOT.classList.remove('dyeing');if(owed&&scrollY>=20)wearNow()},{passive:true});
 let wearLater;closeBy($('.designs'),on=>{if(on){wallNear=true;paintWall().catch(console.error)}});
 
 /* ---------- effects, playing on a live page ---------- */

@@ -19,7 +19,9 @@ h1,h2,.mark,.huge{font-family:var(--fh);font-weight:var(--fw);letter-spacing:var
 .scene{position:relative;z-index:0;height:100svh;overflow:clip}#room{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}#room.on{opacity:.999}
 [data-view=home] #stage{position:absolute;z-index:1;border-radius:10px;box-shadow:0 0 0 1px color-mix(in srgb,var(--page) 60%,transparent)}
 #home>section,.h-foot{position:relative;z-index:8}.h-foot{background:var(--band)}
-.designs,.yours,.faq,.h-foot{content-visibility:auto;contain-intrinsic-size:auto 100vw auto 820px}
+.designs,.yours,.faq,.h-foot{content-visibility:auto;contain-intrinsic-size:auto 100vw auto 820px}.all{contain-intrinsic-size:auto 100vw auto 1200px}
+/* New colors reach every element. What nobody can see sits that out, and catches up when it is shown or the page is quiet */
+[data-view=home] #build,:is([data-view=build],.dyeing body:not(.only)) :is(.all,.designs,.yours,.faq,.h-foot){content-visibility:hidden}.atonce *{transition:none!important}
 /* living things */
 #life{position:absolute;inset:0 0 auto;height:100svh;z-index:2;pointer-events:none;overflow:clip}#life[hidden],.steam[hidden]{display:none}
 .fly{position:absolute;left:0;top:0;width:0;height:0;--w:clamp(22px,1.9vw,38px)}.fly1{--w:clamp(17px,1.4vw,29px)}.fly2{--w:clamp(19px,1.6vw,33px)}.fly,.fly i,.ball,.ball svg,.ball-shade{will-change:transform}.fly i{position:absolute;left:0;top:calc(var(--w)*-.85);width:var(--w);transform-origin:0 50%;animation:flap 1.4s steps(12) infinite alternate}.fly i:first-child{--s:-1}.fly.up i{animation:flap .1s linear infinite alternate}@keyframes flap{from{transform:scaleX(calc(var(--s,1)*.98))}to{transform:scaleX(calc(var(--s,1)*.34))}}.fly svg{display:block;width:100%}.fly b{position:absolute;left:-1.5px;top:calc(var(--w)*-.5);width:3px;height:calc(var(--w)*.9);border-radius:3px;background:var(--text)}
