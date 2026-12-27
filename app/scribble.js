@@ -1,7 +1,7 @@
 'use strict';
 // A pastel stick colors things in: the first look at the page, a design that opens, headings, new designs on the wall, buttons.
 // When something takes a moment, the P of the logo is colored in.
-const peekHTML=$('#curtain .peek').outerHTML;let peekN=0;const newPeek=()=>peekHTML.replaceAll('pk0','pk'+ ++peekN);
+const peekHTML=$('#peek').innerHTML;let peekN=0;const newPeek=()=>peekHTML.replaceAll('pk0','pk'+ ++peekN);
 const smooth=p=>p<.5?2*p*p:1-(2-2*p)**2/2,random=(seed=7)=>()=>(seed=seed*16807%2147483647)/2147483647;
 const eachFrame=(ms,f)=>new Promise(done=>{let t0;const step=t=>{t0??=t;const p=Math.min(1,(t-t0)/ms);f(p)===false||p===1?done():requestAnimationFrame(step)};requestAnimationFrame(step)});
 // The brush is a round stamp with a crumbly edge, one for every color and size
@@ -18,9 +18,9 @@ async function draw(x,path,r,color,ms,{erase,tip,go}={}){const b=brush(color,r);
 /* ---------- the whole screen ---------- */
 const STICK='<svg class="stick" viewBox="0 0 92 210"><path d="M14 22a14 14 0 0 1 14-14h36a14 14 0 0 1 14 14v150q-6 26-32 28-26-2-32-28z" fill="currentColor"/><path d="M10 34h72v84H10z" fill="#fff5f1"/><path d="M10 34h72v12H10zM10 106h72v12H10z" fill="#3a0b1b"/><path d="M62 118h16v54q-3 12-10 19-6-30-6-73z" fill="#0002"/></svg>';
 let sheet=null; // only one at a time
-function newSheet(color,full){const e=document.createElement('div'),c=document.createElement('canvas'),S=.5,w=c.width=Math.ceil(innerWidth*S),h=c.height=Math.ceil(innerHeight*S);e.id='sheet';e.setAttribute('aria-hidden','true');e.innerHTML=newPeek()+STICK;e.prepend(c);document.body.append(e);
-  const x=c.getContext('2d'),stick=$('.stick',e),n=w>h?7:5,path=zigzag(w,h,n),r=Math.round(Math.max(w/n*1.12,h*.17)),fill=()=>{x.globalCompositeOperation='source-over';x.fillStyle=color;x.fillRect(0,0,w,h)};if(full)fill();
-  const o={e,on:true,fill,rub:(ms,erase,hue=color)=>{stick.style.color=hue;let last;return draw(x,path,r,color,ms,{erase,go:()=>o.on,tip:([a,b])=>{const lean=Math.max(-12,Math.min(12,(b-(last??b))*.25));last=b;stick.style.transform=`translate(${a/S}px,${b/S}px) rotate(${24+lean}deg)`}})},end(){o.on=false;e.remove();if(sheet===o)sheet=null}};return sheet=o}
+function newSheet(color){const e=document.createElement('div'),c=document.createElement('canvas'),S=.5,w=c.width=Math.ceil(innerWidth*S),h=c.height=Math.ceil(innerHeight*S);e.id='sheet';e.setAttribute('aria-hidden','true');e.innerHTML=newPeek()+STICK;e.prepend(c);document.body.append(e);
+  const x=c.getContext('2d'),stick=$('.stick',e),n=w>h?7:5,path=zigzag(w,h,n),r=Math.round(Math.max(w/n*1.12,h*.17)),fill=()=>{x.globalCompositeOperation='source-over';x.fillStyle=color;x.fillRect(0,0,w,h)};
+  const o={e,on:true,fill,rub:(ms,erase)=>{stick.style.color=color;let last;return draw(x,path,r,color,ms,{erase,go:()=>o.on,tip:([a,b])=>{const lean=Math.max(-12,Math.min(12,(b-(last??b))*.25));last=b;stick.style.transform=`translate(${a/S}px,${b/S}px) rotate(${24+lean}deg)`}})},end(){o.on=false;e.remove();if(sheet===o)sheet=null}};return sheet=o}
 // Colors the screen in, changes what is behind it, and rubs the color away again. A press skips it
 async function scribble(color,swap,ready){if(CALM||sheet){swap();return ready?.()}
   const s=newSheet(color);await s.rub(400);s.fill();swap();if(!s.on)return ready?.();
