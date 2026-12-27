@@ -19,17 +19,17 @@ function painter(){
   }catch(err){postMessage({err:String(err)})}}}
 // Which site color each part of the object takes. Four ways to dress the same thing.
 const TURNS=[['a','b','c','ink','bg'],['c','bg','a','ink','b'],['b','a','ink','c','bg'],['ink','a','b','bg','c']];
-const painters=[],waiting=[[],[],[],[]],painted=new Map();
-// One picture at a time per worker, newest request first, so a quick run of choices ends on the last one
-function nextPicture(w){const p=painters[w];if(p.job||!waiting[w].length)return;p.job=waiting[w].pop();p.postMessage(p.job.ask)}
+const painters=[],waiting=[[],[],[],[]],painted=new Map(),rush=new Set();
+// One picture at a time per worker, newest request first, so a quick run of choices ends on the last one. Pictures of the site being worked on go before all others, or the shelves below keep them waiting for seconds
+function nextPicture(w){const p=painters[w];if(p.job||!waiting[w].length)return;p.job=waiting[w].splice(waiting[w].findLastIndex(j=>rush.has(j.key)),1)[0];p.postMessage(p.job.ask)}
 const load=id=>PICS[id]?Promise.resolve():(load[id]||=new Promise((ok,no)=>{const s=document.createElement('script');s.src=(load.base||'')+'pics/'+id+'.js';s.onload=ok;s.onerror=()=>{delete load[id];no(Error('Could not load the picture '+id))};document.head.append(s)}));
 // A picture as sites keep it: object/turn/set. Without a set it wears the colors of the site
-const dressOf=(v,set)=>{const own=v.split('/')[2]||'';return Object.hasOwn(COLORS,own)?setOf(own):set},paintOf=(v,set,size,small)=>paint(v.split('/')[0],dressOf(v,set),+v.split('/')[1]||0,size,small);
+const dressOf=(v,set)=>{const own=v.split('/')[2]||'';return Object.hasOwn(COLORS,own)?setOf(own):set},paintOf=(v,set,size,small,soon)=>paint(v.split('/')[0],dressOf(v,set),+v.split('/')[1]||0,size,small,soon);
 // small: slower to make, much lighter to download
-async function paint(name,set,turn=0,size='',small=false){const id=size==='s'?'s/'+name:name,step=1,cols=TURNS[turn%4].map(k=>set[k]),key=[id,small,...cols].join();if(painted.has(key))return painted.get(key);
+async function paint(name,set,turn=0,size='',small=false,soon=false){const id=size==='s'?'s/'+name:name,step=1,cols=TURNS[turn%4].map(k=>set[k]),key=[id,small,...cols].join(),done=()=>rush.delete(key);if(soon)rush.add(key);if(painted.has(key)){const p=painted.get(key);p.then(done,done);return p}
   const p=(async()=>{await load(id);const i=Object.keys(PICTURES).indexOf(name),w=(i<0?name.charCodeAt(name.length-1):i)%4;if(!painters[w]){painters[w]=new Worker(URL.createObjectURL(new Blob(['('+painter+')()'],{type:'text/javascript'})));painters[w].onmessage=({data})=>{const{ok,no}=painters[w].job;painters[w].job=null;data.err?no(Error(data.err)):ok(data.blob);nextPicture(w)}}
-    const blob=await new Promise((ok,no)=>{waiting[w].push({ok,no,ask:{id,url:PICS[id],cols,step,small}});nextPicture(w)});return{blob,url:URL.createObjectURL(blob)}})();
-  painted.set(key,p);p.catch(()=>painted.delete(key));
+    const blob=await new Promise((ok,no)=>{waiting[w].push({ok,no,key,ask:{id,url:PICS[id],cols,step,small}});nextPicture(w)});return{blob,url:URL.createObjectURL(blob)}})();
+  painted.set(key,p);p.catch(()=>painted.delete(key));p.then(done,done);
   // shortcut: keeps the last 240 painted pictures, older ones are painted again when needed
   if(painted.size>240){const[k,v]=painted.entries().next().value;painted.delete(k);v.then(o=>setTimeout(()=>URL.revokeObjectURL(o.url),6e4),()=>{})}
   return p}
